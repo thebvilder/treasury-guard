@@ -14,14 +14,14 @@ export function classifyQuestion(question){
  if(/\b(reserve|reserves|set aside|free cash|headroom|spare|buffer|how much can|spending|spend|available to pay)\b/.test(q))return 'reserve';
  if(/\b(compare|difference|changed|previous|earlier|before|versus)\b/.test(q))return 'compare';
  if(/\b(what should|next step|review|do next|action|recommend|advice|prepare|how can)\b/.test(q))return 'next';
- if(/\b(risk|alert|warning|danger|why|safe|breach|critical)\b/.test(q))return 'risk';
- if(/\b(payroll|payday|employees|salary|salaries|afford|cover|wages|staff)\b/.test(q))return 'payroll';
+ if(/\b(risk|alert|warning|danger|why|safe|breach|critical|go wrong|problem|problems)\b/.test(q))return 'risk';
+ if(/\b(payroll|payday|employees|salary|salaries|afford|cover|wages|staff|pay my team|pay our team|pay the team)\b/.test(q))return 'payroll';
  if(/\b(sol|usdc|asset|token|concentration|allocation|percentage|share)\b/.test(q))return 'asset';
  if(/\b(holding|holdings|balance|portfolio|assets|worth|total|money)\b/.test(q))return 'holdings';
  return 'help';
 }
 const labels={CONCENTRATION:'Too much money in one asset. Review the concentration with your finance team.',PAYROLL_COVERAGE:'There is not enough money approved for payroll. Verify available funds and your payroll amount.',PROJECTED_PAYROLL_SHORTFALL:'A simulated price drop could leave payroll underfunded. Review a backup plan.',UNPRICED_ASSET:'Some asset prices are missing or outdated. Do not treat the known balance as the complete total.',RESERVE_UNPRICED:'Some payroll assets have missing prices. Confirm prices before relying on coverage.',POOL_DEPTH_EXPOSURE:'A large holding may be difficult to sell. Pool balances are not executable prices.'};
-const help='I can explain payroll, reserve policies, proposed expenses, assets, risk, data sources, and hypothetical price drops. Try a specific amount or asset, or enable AI interpretation for an unclear question. I cannot execute transactions, predict prices or give personalized trading instructions.';
+const help='I can explain staff pay, money set aside, spending, crypto prices and warnings. Try a specific amount or crypto name, or turn on AI help for other questions. I cannot execute transactions, predict prices or give personalized trading instructions.';
 export function contextualQuestion(question,previous=''){
  const q=question.trim(),p=String(previous);
  if(/^\s*(and |what about |how about |instead )/i.test(q)&&classifyQuestion(p)==='stress'){
@@ -41,7 +41,7 @@ export function answerQuestion(question,scan,{intent=classifyQuestion(question),
  if(blockedQuestion(question))return help;
  const r=scan?.report;if(!r)return 'Run a treasury check first so I can answer using its results.';
  const demo=scan.demo===true;
- const prefix=demo?'In this demo, ':'In the last wallet check, ';
+ const prefix=demo?'In this example, ':'In your last wallet check, ';
  const target=demo?10000:Number(scan.payrollUsd??payrollUsd);
  const validTarget=Number.isFinite(target)&&target>0;
  const covered=Number.isFinite(r.coverage);
@@ -57,48 +57,48 @@ export function answerQuestion(question,scan,{intent=classifyQuestion(question),
   if(q.includes('stress'))return 'A stress test applies a hypothetical price change to observed assets and recalculates the balance and payroll coverage. It is not a forecast.';
   return 'Treasury Guard monitors Solana wallet balances and CoinGecko market data, evaluates business risk rules, and provides read-only alerts and reserve-policy simulations.';
  }
- if(intent==='sources')return demo?'This is an explicitly fictional demo, calculated from fixed example balances and prices. Live wallet checks use Solana RPC and CoinGecko price data. No live price is implied here.': 'This wallet check uses Solana RPC balances and CoinGecko market data. '+(scan.at?'Scan time: '+scan.at+'. ':'')+(r.incomplete?'Some prices were missing or stale, so the total is incomplete.':'Known prices are used in the calculation.')+' Observed pool reserves are not executable liquidity.';
+ if(intent==='sources')return demo?'This is a made-up example with fixed amounts and prices. Live wallet checks use Solana RPC and CoinGecko price data. No live price is implied here.': 'This wallet check uses Solana RPC balances and CoinGecko market data. '+(scan.at?'Scan time: '+scan.at+'. ':'')+(r.incomplete?'Some prices were missing or stale, so the total is incomplete.':'Known prices are used in the calculation.')+' Observed pool reserves are not executable liquidity.';
  if(intent==='reserve'||intent==='expense'){
   if(!covered||!Number.isFinite(actualTarget)||actualTarget<=0||r.reserveIncomplete)return 'Payroll reserve coverage cannot be verified. Confirm the payroll amount and current reserve prices first.';
-  if(intent==='reserve')return prefix+'your current payroll target is '+money(actualTarget)+', known eligible funds are '+money(r.reserve)+', and the amount above the minimum is '+money(Math.max(0,r.reserve-actualTarget))+'. '+(r.reserve<actualTarget?'The reserve is underfunded by '+money(actualTarget-r.reserve)+'. ':'')+'This is a planning calculation, not an enforced wallet lock or executable liquidity quote.';
+  if(intent==='reserve')return prefix+'you need '+money(actualTarget)+', you have '+money(r.reserve)+', and the extra money in this fund is '+money(Math.max(0,r.reserve-actualTarget))+'. '+(r.reserve<actualTarget?'You are short by '+money(actualTarget-r.reserve)+'. ':'')+'This is a plan, not a real lock or a promise of what you can sell your crypto for.';
   const matches=[...question.matchAll(/(?:\$\s*)?(\d[\d,]*(?:\.\d{1,2})?)(?![\d.])/g)];
   if(matches.length!==1||/%|[-−]\s*\$?\d|€|£|₦|\b(?:eur|gbp|ngn|sol|usdc)\b/i.test(question))return 'Enter one proposed expense in USD, such as “Can I spend $500 from payroll funds?”';
   const amount=matches[0][1].replaceAll(',','');
   const plan=reservePlan(r,actualTarget.toFixed(2),amount);
   if(plan.decision==='invalid'||plan.decision==='unknown')return plan.reason;
-  return prefix+(plan.decision==='review'?'the policy would permit review of ':'the policy would block ')+money(plan.payment)+' from payroll funds. '+plan.reason+(plan.remaining>=0?' The modeled balance after the expense is '+money(plan.remaining)+'.':'')+' No funds are moved.';
+  return prefix+(plan.decision==='review'?'your spending rule would allow review of ':'your spending rule would block ')+money(plan.payment)+' from the staff pay fund. '+(plan.decision==='review'?'You would still have enough to pay your team. A person must approve it.':'You would leave too little money to pay your team.')+(plan.remaining>=0?' Money left after this example expense: '+money(plan.remaining)+'.':'')+' No funds are moved.';
  }
  if(intent==='asset'){
   const q=question.toLowerCase(),positions=r.positions??[];
   const named=positions.filter(p=>p.symbol&&new RegExp('(?:^|[^a-z0-9])'+p.symbol.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&')+'(?:$|[^a-z0-9])','i').test(q));
   const selected=named.length?named:positions.slice(0,6);
   if(!selected.length)return 'No eligible asset observations are available in this check.';
-  return prefix+selected.map(p=>(p.symbol??p.id)+': '+money(p.value)+(Number.isFinite(p.weight)?' ('+pct(p.weight)+' of known total)':'')+(p.payrollEligible?' — designated payroll asset.':' — not designated for payroll.')).join(' ')+(r.incomplete?' Allocation is incomplete because some prices are unknown.':'');
+  return prefix+selected.map(p=>(p.symbol??p.id)+': '+money(p.value)+(Number.isFinite(p.weight)?' ('+pct(p.weight)+' of known total)':'')+(p.payrollEligible?' — marked for staff pay.':' — not marked for staff pay.')).join(' ')+(r.incomplete?' Allocation is incomplete because some prices are unknown.':'');
  }
  if(intent==='compare')return prefix+'current payroll coverage is '+pct(r.coverage)+' and coverage under the configured price-drop example is '+pct(r.stressedCoverage)+'. '+(Number.isFinite(r.reserve)&&Number.isFinite(r.stressedReserve)?'The modeled reserve decline is '+money(Math.max(0,r.reserve-r.stressedReserve))+'. ':'')+'The two figures compare current observed prices with a hypothetical stress scenario, not historical performance.';
  if(intent==='payroll'){
   if(!covered||!Number.isFinite(actualTarget))return prefix+'payroll coverage cannot be confirmed. Check missing prices and your payroll amount.';
   const gap=Math.max(0,actualTarget-r.reserve);
-  return prefix+'you have '+money(r.reserve)+' approved for a '+money(actualTarget)+' payroll ('+pct(r.coverage)+'). '+(gap>0?'You are '+money(gap)+' short.':'You can cover the modeled payroll amount today, with '+money(Math.max(0,r.reserve-actualTarget))+' remaining.')+' This is a check of known funds, not a guarantee.';
+  return prefix+'you have '+money(r.reserve)+' set aside to pay a '+money(actualTarget)+' staff pay bill ('+pct(r.coverage)+'). '+(gap>0?'You are '+money(gap)+' short.':'You can pay your team in this example, with '+money(Math.max(0,r.reserve-actualTarget))+' remaining.')+' This check uses known prices and is not a guarantee.';
  }
- if(intent==='risk'||intent==='next')return prefix+(list.length?list.join(' '):'no alerts were found by these checks. Keep checking balances and payroll needs; this is not a guarantee of safety.');
+ if(intent==='risk'||intent==='next')return prefix+(list.length?list.join(' '):'these checks found no problems. Keep checking your money and staff pay needs. Things can still change.');
  if(intent==='holdings')return prefix+'the known balance is '+money(r.total)+'. '+(r.incomplete?'Some prices are missing, so this is not the complete total. ':'')+'Of that, '+money(r.reserve)+' is approved for payroll. '+(r.reserveIncomplete?'Some payroll asset prices are missing.':'');
  if(intent==='stress'){
   const q=String(question).toLowerCase();if(/\b(rise|rises|increase|increases|up|gain|gains)\b/.test(q))return 'This calculator models price declines, not increases. Specify a hypothetical drop in an asset.';
   const matches=[...q.matchAll(/(-?\d+(?:\.\d+)?)\s*%/g)],match=matches[0];
   if(matches.length>1)return 'Please enter one price-drop percentage at a time.';
-  if(!match)return prefix+'the built-in price-drop example leaves '+money(r.stressedReserve)+' in payroll funds, covering '+pct(r.stressedCoverage)+' of payroll. This is an example, not a prediction.';
+  if(!match)return prefix+'the example price drop leaves '+money(r.stressedReserve)+' for staff pay, covering '+pct(r.stressedCoverage)+' of staff pay. This is an example, not a prediction.';
   const drop=Number(match[1])/100;if(!Number.isFinite(drop)||drop<0||drop>1)return 'Enter a price drop between 0% and 100%.';
   // Only named assets or an explicitly requested all-assets stress; never silently stress the wrong holding.
   const named=(r.positions??[]).filter(p=>typeof p.symbol==='string'&&p.symbol.length>0&&new RegExp('(?:^|[^a-z0-9])'+p.symbol.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:$|[^a-z0-9])','i').test(question));
   const all=/\b(all|every|whole)\b/.test(q);
   if(!named.length&&!all)return 'Which asset should I test? Try “What if SOL drops by 20%?” or “What if all assets fall by 20%?”';
-  if(r.incomplete||r.reserveIncomplete)return 'Some prices are missing, so I cannot reliably calculate this custom scenario.';
+  if(r.incomplete||r.reserveIncomplete)return 'Some prices are missing, so I cannot check this example accurately.';
   const affected=all?r.positions:named;
   const totalLoss=affected.reduce((a,p)=>a+(p.value??0)*drop,0);
   const reserveLoss=affected.filter(p=>p.payrollEligible===true).reduce((a,p)=>a+(p.reserveValue??0)*drop,0);
   const newReserve=Math.max(0,r.reserve-reserveLoss);
-  return 'Hypothetically, a '+match[1]+'% fall in '+(all?'all assets':named.map(p=>p.symbol).join(', '))+' would reduce the known balance to '+money(r.total-totalLoss)+' and money approved for payroll to '+money(newReserve)+'. '+(Number.isFinite(actualTarget)&&actualTarget>0?'That covers '+pct(newReserve/actualTarget)+' of payroll. ':'Payroll coverage is unknown. ')+'This is not a price prediction.';
+  return 'Hypothetically, a '+match[1]+'% fall in '+(all?'all assets':named.map(p=>p.symbol).join(', '))+' would reduce the money we can count to '+money(r.total-totalLoss)+' and money set aside for staff pay to '+money(newReserve)+'. '+(Number.isFinite(actualTarget)&&actualTarget>0?'That pays '+pct(newReserve/actualTarget)+' of staff pay. ':'Payroll coverage is unknown. ')+'This is not a price prediction.';
  }
  return help;
 }
