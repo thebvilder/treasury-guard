@@ -6,7 +6,7 @@
 **Track:** AI Agents
 
 ## What it does
-Treasury Guard is a read-only treasury risk intelligence agent for Solana businesses. It combines on-chain wallet balances and CoinGecko market data with configurable risk policies, stress scenarios, pool-reserve exposure and a prioritization agent. It continuously identifies policy transitions and persists their evidence, rather than merely displaying wallet value.
+Treasury Guard helps Solana businesses understand how much they can spend without leaving essential bills unpaid. It is a read-only treasury decision-support agent. It combines on-chain wallet balances and CoinGecko market data with configurable risk policies, stress scenarios, pool-reserve exposure and a prioritization agent. It detects changes in risk and stores observations when configured monitoring runs, rather than merely displaying wallet value.
 
 ## The problem
 Businesses holding digital assets can appear adequately funded today while remaining exposed to adverse market conditions before payroll or other obligations become due. Ordinary dashboards display balances, but they seldom translate that exposure into a concrete early warning against a business policy.
@@ -21,7 +21,7 @@ Read-only RPC requests obtain native SOL and SPL/Token-2022 holdings, grouped by
 GitHub Actions invokes an authenticated hosted scan endpoint. Each scan captures wallet and market data, evaluates deterministic policies, compares observations with prior alerts, asks GPT-OSS 20B via Groq to prioritize bounded findings, and saves the result and transitions in Neon. The agent cannot override policy calculations or execute transactions. A manually dispatched GitHub Actions run completed successfully; recurring scheduling is configured and subject to GitHub scheduling delays.
 
 ## Demo story
-A fictional business has $26,000 in treasury value and $10,000 payroll due. Eligible reserves initially cover payroll at 110%. A hypothetical shock lowers stressed coverage to 93.5%, triggering an early warning while current reserves still meet policy. A modeled price shock then lowers current coverage to 91.3%, causing a critical alert. These are clearly labeled simulated values, not live market predictions.
+A fictional business has $26,000 in crypto, with $11,000 designated for $10,000 staff pay. A proposed $1,500 expense from that fund would leave $9,500 and a $500 gap. The assistant explains the result, and a $500 alternative leaves the fund adequately covered in the example. No spending occurs. A separate hypothetical USDC price-drop test shows potential payroll shortfalls. These are labeled simulations, not predictions.
 
 ## Protected reserves (policy simulation)
 The dashboard tests proposed expenses against a minimum payroll reserve and shows whether the policy would block them. An eligible demo expense can receive simulated human approval. This illustrates business continuity protection without changing balances, locking funds or executing transactions. Real enforcement is future work.
@@ -36,4 +36,4 @@ Single-operator authorized live preview; not multi-tenant production software. P
 - Live app and public repository: above.
 - Verification: docs/VERIFICATION.md.
 - Demo video: pending recording and public upload.
-- Final screenshots: docs/screenshots/01-healthy.jpg, 02-early-warning.jpg, and 03-policy-breach.jpg.
+- Dashboard screenshots: docs/screenshots/01-healthy.jpg, 02-early-warning.jpg, and 03-policy-breach.jpg.
