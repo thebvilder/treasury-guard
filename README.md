@@ -69,3 +69,7 @@ Treasury Guard was built during the Long Tail hackathon beginning 2 December 202
 ### Ask Treasury Guard
 
 The dashboard assistant explains the displayed treasury check, payroll coverage, alerts and hypothetical price drops in plain language. Public demo answers use deterministic calculations; authenticated private preview can use Groq to classify questions, with rule-based fallback. It never generates financial figures with the model, submits transactions or predicts market prices.
+
+### Protected reserves (policy simulation)
+
+Test a proposed expense against a minimum payroll reserve, see how much remains, and simulate finance-team approval for compliant demo payments. The simulator blocks plans below the reserve minimum; it does not enforce wallet restrictions, lock funds, execute transfers, or persist approvals. Actual enforcement requires a separately audited wallet-policy or smart-contract integration.
