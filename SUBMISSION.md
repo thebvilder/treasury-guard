@@ -23,6 +23,9 @@ GitHub Actions invokes an authenticated hosted scan endpoint. Each scan captures
 ## Demo story
 A fictional business has $26,000 in treasury value and $10,000 payroll due. Eligible reserves initially cover payroll at 110%. A hypothetical shock lowers stressed coverage to 93.5%, triggering an early warning while current reserves still meet policy. A modeled price shock then lowers current coverage to 91.3%, causing a critical alert. These are clearly labeled simulated values, not live market predictions.
 
+## Protected reserves (policy simulation)
+The dashboard tests proposed expenses against a minimum payroll reserve and shows whether the policy would block them. An eligible demo expense can receive simulated human approval. This illustrates business continuity protection without changing balances, locking funds or executing transactions. Real enforcement is future work.
+
 ## Current limitations
 Single-operator authorized live preview; not multi-tenant production software. Public demo uses intentionally simulated values and deterministic explanations. Recurring scheduler timing is best effort. No executable liquidity quotes or financial execution. Independent tenant security and external notification delivery are future work.
 
