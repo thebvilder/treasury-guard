@@ -20,7 +20,8 @@
 - [x] Next.js production build compiled using the installed WebAssembly compiler fallback. Public demo and unauthorized/authorized state routes verified locally. npm audit reported zero vulnerabilities at test time.
 - [x] End-to-end hosted scheduled endpoint: HTTP 200, one synthetic scan persisted with policy alert, Groq ranking and timeline. Both development monitors disabled without deleting history. GitHub Actions enabled after test-monitor verification.
 - [ ] Security review for multi-tenant production.
-- [ ] Submission screenshots, video and final competition entry.
+- [x] Three actual submission screenshots captured; README setup and required integration sections prepared.
+- [ ] Record/upload three-minute video and submit final competition entry.
 
 - [ ] Tenant-isolation tests pending; do not use the single-operator preview for real customers.
 

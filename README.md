@@ -5,6 +5,15 @@ Live hackathon preview: https://treasury-guard-seven.vercel.app/
 This is a working single-operator preview; it is not a production multi-tenant financial service.
 ## Run
 Install Node.js 20.9+ and npm, then run `npm ci` and `npm test`.
+## Quick start — public demo without credentials
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+Open http://localhost:3000 and select Run autonomous demo. The three illustrative scenario stages work without external API credentials. For protected live mode, configure the variables listed in .env.example.
+
 ## Product
 - Read-only wallet monitoring, market valuations, concentration, liquidity and payroll stress.
 - Configurable risk policies; autonomous alerts; grounded explanations, no custody or trading.
@@ -34,3 +43,25 @@ Do not use with real customers until independent tenant auth, isolation, privacy
 
 ## Evidence
 28 automated tests pass. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. An automatic cron-triggered event has not yet been observed.
+
+
+## How CoinGecko API is used
+- Pro Simple Price endpoint: timestamped SOL and known-token valuations, market cap, volume and change.
+- Token Price by Contract Addresses: Solana mint-address valuations, not ticker matching.
+- Onchain Top Pools by Token Address: observed reserve exposure screening, not executable liquidity.
+- Data freshness and missing values are explicit. [Powered by CoinGecko API](https://www.coingecko.com/en/api/).
+
+## How Solana is used
+- Read-only getBalance and getTokenAccountsByOwner for SPL and Token-2022.
+- Token identity comes from mint addresses; frozen token amounts are excluded from eligible reserves.
+- No private keys, transactions, signing, custody or payments.
+
+## Screenshots
+All three images are actual captures of the public deployed simulated demo.
+
+| Healthy reserves | Early warning | Modeled breach |
+|---|---|---|
+| ![Healthy reserves](docs/screenshots/01-healthy.jpg) | ![Early warning](docs/screenshots/02-early-warning.jpg) | ![Policy breach](docs/screenshots/03-policy-breach.jpg) |
+
+## Build chronology
+Treasury Guard was built during the Long Tail hackathon beginning 2 December 2026. The first public commits, verified deployment, 28 automated tests and workflow evidence were completed during the build window. No claim of preexisting production users.

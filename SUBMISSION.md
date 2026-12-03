@@ -30,4 +30,4 @@ Single-operator authorized live preview; not multi-tenant production software. P
 - Live app and public repository: above.
 - Verification: docs/VERIFICATION.md.
 - Demo video: pending recording and public upload.
-- Final screenshots: pending capture and README addition.
+- Final screenshots: docs/screenshots/01-healthy.jpg, 02-early-warning.jpg, and 03-policy-breach.jpg.
