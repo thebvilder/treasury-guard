@@ -65,3 +65,7 @@ All three images are actual captures of the public deployed simulated demo.
 
 ## Build chronology
 Treasury Guard was built during the Long Tail hackathon beginning 2 December 2026. The first public commits, verified deployment, 28 automated tests and workflow evidence were completed during the build window. No claim of preexisting production users.
+
+### Ask Treasury Guard
+
+The dashboard assistant explains the displayed treasury check, payroll coverage, alerts and hypothetical price drops in plain language. Public demo answers use deterministic calculations; authenticated private preview can use Groq to classify questions, with rule-based fallback. It never generates financial figures with the model, submits transactions or predicts market prices.
