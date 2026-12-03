@@ -12,7 +12,7 @@ npm ci
 npm test
 npm run dev
 ```
-Open http://localhost:3000 and select Run autonomous demo. The three illustrative scenario stages work without external API credentials. For protected live mode, configure the variables listed in .env.example.
+Open http://localhost:3000 and select See how it works. The three illustrative scenario stages work without external API credentials. For protected live mode, configure the variables listed in .env.example.
 
 ## Product
 - Read-only wallet monitoring, market valuations, concentration, liquidity and payroll stress.
@@ -38,11 +38,11 @@ The PostgreSQL schema is in db/schema.sql. Applied and verified against the deve
 Prerequisites: Node.js 20.9+ and npm. Install with `npm ci`, test with `npm test`, run `npm run dev`, and compile with `npm run build`. Public demo mode is a deterministic fictional treasury scenario; live scans and monitoring require a private preview access token. This is a single-operator preview, not production multi-tenant software.
 Run `node scripts/generate-preview-secrets.mjs` locally to generate a dedicated preview token and scheduler secret. Never commit or share .env. Configure the following server-side environment variables on the deployment platform: DATABASE_URL, COINGECKO_API_KEY, AI_PROVIDER=groq, GROQ_API_KEY, DEMO_ACCESS_TOKEN and CRON_SECRET. OPENAI_API_KEY is optional and not required for the chosen provider.
 Initialize the development database once using `node --env-file=.env scripts/check-database.mjs`; it applies the schema and verifies a synthetic scan and alert round trip, cleaning up its own test fixture.
-Vercel Hobby cron has daily frequency limits. The included GitHub Actions workflow instead requests the authenticated /api/tick endpoint every five minutes, subject to GitHub scheduling delays and quotas. Configure repository variable TREASURY_GUARD_URL and secret CRON_SECRET, matching the deployment. The workflow is disabled by default in a fresh install; set TREASURY_GUARD_MONITOR_ENABLED=true after checking development monitor entries. The deployed hackathon project has been enabled and manually dispatched. Enabling the monitor in the app stores an active wallet policy in Neon. The public demo does not call AI or external APIs. Live preview requires the private access token.
+Vercel Hobby cron has daily frequency limits. The included GitHub Actions workflow instead requests the authenticated /api/tick endpoint every five minutes, subject to GitHub scheduling delays and quotas. Configure repository variable TREASURY_GUARD_URL and secret CRON_SECRET, matching the deployment. The workflow is disabled by default in a fresh install; set TREASURY_GUARD_MONITOR_ENABLED=true after checking development monitor entries. The deployed hackathon project has been enabled and manually dispatched. Enabling the monitor in the app stores an active wallet policy in Neon. The public demo starts and changes scenarios locally without external APIs. Optional unclear-question interpretation uses Groq behind a global daily cap; it is off by default. Live preview requires the private access token.
 Do not use with real customers until independent tenant auth, isolation, privacy review, and rate-limit/security testing have been completed.
 
 ## Evidence
-28 automated tests pass. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. An automatic cron-triggered event has not yet been observed.
+The original 28 automated tests passed; subsequent product changes expand automated coverage. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The default public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. An automatic cron-triggered event has not yet been observed.
 
 
 ## How CoinGecko API is used
@@ -68,8 +68,11 @@ Treasury Guard was built during the Long Tail hackathon beginning 2 December 202
 
 ### Ask Treasury Guard
 
-The dashboard assistant explains the displayed treasury check, payroll coverage, alerts and hypothetical price drops in plain language. Public demo answers use deterministic calculations; authenticated private preview can use Groq to classify questions, with rule-based fallback. It never generates financial figures with the model, submits transactions or predicts market prices.
+The dashboard assistant explains the displayed treasury check, payroll coverage, alerts and hypothetical price drops in plain language. Public answers use deterministic calculations for payroll, reserves, proposed expenses, holdings, sources, risk, scenarios, definitions and supported follow-ups. Optional Groq interpretation handles unclear questions, with a shared daily allowance and local fallback. Private preview supports the same opt-in interpretation. It never generates financial figures with the model, submits transactions or predicts market prices.
 
 ### Protected reserves (policy simulation)
 
 Test a proposed expense against a minimum payroll reserve, see how much remains, and simulate finance-team approval for compliant demo payments. The simulator blocks plans below the reserve minimum; it does not enforce wallet restrictions, lock funds, execute transfers, or persist approvals. Actual enforcement requires a separately audited wallet-policy or smart-contract integration.
+
+## Performance and verification
+The fictional dashboard calculates its starting state and all three scenarios locally from the shared risk engine. There are zero demo API requests for initial render or scenario switching. The live wallet scan remains a real authenticated Solana/CoinGecko request. Public AI interpretation is optional, capped daily using a shared Neon counter, and never receives wallet holdings or keys. Only the question text is sent with opt-in.

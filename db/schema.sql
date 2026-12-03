@@ -37,4 +37,6 @@ ALTER TABLE organizations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE monitored_wallets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE scans ENABLE ROW LEVEL SECURITY;
 ALTER TABLE alert_events ENABLE ROW LEVEL SECURITY;
+-- Global count only; no question, wallet or user identity is persisted.
+CREATE TABLE IF NOT EXISTS assistant_daily_budget(day date PRIMARY KEY, requests integer NOT NULL CHECK(requests >= 0));
 COMMIT;

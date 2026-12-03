@@ -26,6 +26,9 @@ A fictional business has $26,000 in treasury value and $10,000 payroll due. Elig
 ## Protected reserves (policy simulation)
 The dashboard tests proposed expenses against a minimum payroll reserve and shows whether the policy would block them. An eligible demo expense can receive simulated human approval. This illustrates business continuity protection without changing balances, locking funds or executing transactions. Real enforcement is future work.
 
+## Assistant and fast public demo
+The public demo is computed locally with the same risk engine, and the assistant supports spending, reserve planning, asset breakdowns, data explanations, hypothetical shocks and limited follow-ups. Optional Groq interpretation routes unclear questions to verified calculations behind a daily public cap. It does not generate financial numbers or execute trades.
+
 ## Current limitations
 Single-operator authorized live preview; not multi-tenant production software. Public demo uses intentionally simulated values and deterministic explanations. Recurring scheduler timing is best effort. No executable liquidity quotes or financial execution. Independent tenant security and external notification delivery are future work.
 
