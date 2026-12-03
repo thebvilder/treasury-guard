@@ -1,0 +1,11 @@
+{
+  "wallet": "REPLACE_WITH_PUBLIC_SOLANA_ADDRESS",
+  "intervalSeconds": 300,
+  "policy": {
+    "payrollUsd": 10000,
+    "maxConcentration": 0.6,
+    "minPayrollCoverage": 1,
+    "payrollEligibleIds": ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"],
+    "shocks": {"native-sol": 0.25, "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": 0.15}
+  }
+}

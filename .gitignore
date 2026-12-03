@@ -1,0 +1,13 @@
+.env*
+!.env.example
+node_modules/
+.next/
+
+.local-state/
+policy.local.json
+
+.corepack/
+.npm-cache/
+
+.swc-cache/
+.vercel/
