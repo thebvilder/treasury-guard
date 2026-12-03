@@ -18,7 +18,7 @@
 - [x] Local loopback dashboard with demo and live scan endpoints; HTTP integration tests.
 - [x] Next.js dashboard and protected hosted API routes implemented.
 - [x] Next.js production build compiled using the installed WebAssembly compiler fallback. Public demo and unauthorized/authorized state routes verified locally. npm audit reported zero vulnerabilities at test time.
-- [x] End-to-end hosted scheduled endpoint: HTTP 200, one synthetic scan persisted with policy alert, Groq ranking and timeline. Both development monitors disabled without deleting history. Automatic GitHub schedule remains disabled.
+- [x] End-to-end hosted scheduled endpoint: HTTP 200, one synthetic scan persisted with policy alert, Groq ranking and timeline. Both development monitors disabled without deleting history. GitHub Actions enabled after test-monitor verification.
 - [ ] Security review for multi-tenant production.
 - [ ] Submission screenshots, video and final competition entry.
 
@@ -28,4 +28,6 @@
 - [x] Public GitHub repository, 56 original files verified against local Git blob hashes.
 - [x] Vercel production deployed: https://treasury-guard-seven.vercel.app/; six environment settings configured, public demo, live scan and access controls verified.
 - [x] Browser three-stage demo completed successfully.
-- [ ] Redesigned dashboard release and verification.
+- [x] Redesigned dashboard released and browser-verified at all three scenario stages.
+- [x] GitHub Actions manually dispatched; successful job, Neon scan and Groq alert verified. Synthetic monitor stopped; history preserved.
+- [ ] Observe a cron-triggered workflow run (GitHub scheduling can be delayed).
