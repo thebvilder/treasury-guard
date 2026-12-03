@@ -42,7 +42,7 @@ Vercel Hobby cron has daily frequency limits. The included GitHub Actions workfl
 Do not use with real customers until independent tenant auth, isolation, privacy review, and rate-limit/security testing have been completed.
 
 ## Evidence
-The original 28 automated tests passed; subsequent product changes expand automated coverage. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The default public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. An automatic cron-triggered event has not yet been observed.
+The original 28 automated tests passed; subsequent product changes expand automated coverage. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The default public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. Two clock-triggered workflow runs (#3 and #4) completed successfully, including the scheduled HTTP request. Their active-wallet processing counts were not verified.
 
 
 ## How CoinGecko API is used
