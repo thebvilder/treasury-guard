@@ -13,16 +13,19 @@
 - [x] Groq GPT-OSS 20B live verification; model ranks findings, deterministic text prevents misleading conclusions. OpenAI optional, no credits available.
 - [x] Dashboard-controlled five-minute local monitoring and three-stage simulated demo.
 - [x] Neon development schema applied; synthetic scan and alert round trip verified; test fixture cleaned up.
-- [x] Hosted scheduler and admin-token preview access coded; live hosted verification pending.
+- [x] Hosted scheduler and admin-token preview access implemented and verified.
 - [ ] Tenant authentication/RLS policies and external alert delivery.
 - [x] Local loopback dashboard with demo and live scan endpoints; HTTP integration tests.
 - [x] Next.js dashboard and protected hosted API routes implemented.
 - [x] Next.js production build compiled using the installed WebAssembly compiler fallback. Public demo and unauthorized/authorized state routes verified locally. npm audit reported zero vulnerabilities at test time.
-- [ ] End-to-end hosted tick verification: local test hit a transient database fetch failure (proxy 403); individual provider and DB tests verified. Retry in hosted environment. Last synthetic monitor cleanup was not confirmed; do not enable public scheduling until the development monitor list is inspected and the test fixture is identified.
+- [x] End-to-end hosted scheduled endpoint: HTTP 200, one synthetic scan persisted with policy alert, Groq ranking and timeline. Both development monitors disabled without deleting history. Automatic GitHub schedule remains disabled.
 - [ ] Security review for multi-tenant production.
-- [ ] Public repo, live deployment, submission README, screenshots and 3-minute video.
+- [ ] Submission screenshots, video and final competition entry.
 
 - [ ] Tenant-isolation tests pending; do not use the single-operator preview for real customers.
 
 - [x] Local Git repository initialized; hosted workflow fails closed until explicitly enabled.
-- [ ] GitHub account connection and public publication pending.
+- [x] Public GitHub repository, 56 original files verified against local Git blob hashes.
+- [x] Vercel production deployed: https://treasury-guard-seven.vercel.app/; six environment settings configured, public demo, live scan and access controls verified.
+- [x] Browser three-stage demo completed successfully.
+- [ ] Redesigned dashboard release and verification.
