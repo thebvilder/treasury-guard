@@ -76,3 +76,5 @@ Test a proposed expense against a minimum payroll reserve, see how much remains,
 
 ## Performance and verification
 The fictional dashboard calculates its starting state and all three scenarios locally from the shared risk engine. There are zero demo API requests for initial render or scenario switching. The live wallet scan remains a real authenticated Solana/CoinGecko request. Public AI interpretation is optional, capped daily using a shared Neon counter, and never receives wallet holdings or keys. Only the question text is sent with opt-in.
+
+Latest upgrade verification (3 Dec 2026): 47 automated tests passed locally. The deployed public interface was exercised for spending headroom, blocked and allowable expenses, a contextual follow-up, the early-warning scenario, a real optional Groq interpretation, and the critical payroll answer. The public demo uses no network for its scenario calculations. These are not customer outcomes or a benchmark of full browser load speed.
