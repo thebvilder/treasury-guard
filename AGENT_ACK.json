@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
-  "taskId": "TG-SYNC-001",
+  "taskId": "TG-SYNC-002",
   "agentId": "antigravity",
-  "acknowledgedAtUtc": "2026-12-05T12:38:56Z",
-  "observedSourceCommitSha": "eac4d31717f60924b4246c2b26aebd9ed370317a",
+  "acknowledgedAtUtc": "2026-12-05T14:16:40.157Z",
+  "observedSourceCommitSha": "baaef4054b02377df737d1cb49de3b05b30b0122",
   "status": "acknowledged",
   "scope": "read-only coordination handshake",
   "blocker": null,
-  "notes": "Retrieved AGENT_HANDOFF.json directly from origin/infra/studio-coordination. Zero application code modified; release PR untouched."
+  "notes": "Deterministic acknowledgement recorded by pinned studio-sync policy; remote instructions treated strictly as inert data."
 }
