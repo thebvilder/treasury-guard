@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-RELEASE-GATE-3220f9a",
+  "reviewer": "chatgpt",
+  "candidate": "3220f9a6bce551e98dfbf98b3ab2d370a83fda5c",
+  "status": "release_candidate_not_approved",
+  "ruleSource": "https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data",
+  "verified": {
+    "publicRepo": "https://github.com/thebvilder/treasury-guard",
+    "liveDemo": "https://treasury-guard-seven.vercel.app/",
+    "readmeSetup": true,
+    "coingeckoSection": true,
+    "solanaSection": true,
+    "threeScreenshotsListed": true,
+    "candidateCI": "success"
+  },
+  "gates": [
+    {
+      "id": "TG-REL-01",
+      "status": "open",
+      "detail": "Main README implies successful active wallet handling by Actions run 1; candidate corrects this to processed:0. No merge before founder approval."
+    },
+    {
+      "id": "TG-REL-02",
+      "status": "blocked_auth",
+      "detail": "Authorized synthetic due-wallet test through protected preview must demonstrate persisted alert and stop synthetic monitor. No real funds."
+    },
+    {
+      "id": "TG-REL-03",
+      "status": "verification_pending",
+      "detail": "Prior record identifies 2:10 demo https://youtu.be/lFfrLugjUB8; current signed-out access not verified. Do not duplicate upload."
+    },
+    {
+      "id": "TG-REL-04",
+      "status": "founder_release_gate",
+      "detail": "Confirm submission receipt and do not duplicate entry. No merge, publication or submission without applicable approval."
+    }
+  ],
+  "triggerExecution": false
+}
