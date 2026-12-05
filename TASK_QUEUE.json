@@ -1,31 +1,31 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-05T14:40:00Z",
   "tasks": [
     {
       "id": "TG-001",
       "priority": "P0",
       "owner": "chatgpt",
       "status": "ready_for_review",
-      "title": "Verify release evidence and current PR checks",
+      "title": "Review updated TG-WIN-001 candidate b01ff3b (PR #1) and passing CI #47531604762",
       "branch": "audit/release-evidence",
-      "acceptance": "Current CI and commit verified; limitations documented"
+      "acceptance": "Independent review of auditable decision packet, refreshed screenshots, judge walkthrough, 52/52 tests, and passing CI #47531604762"
     },
     {
       "id": "TG-002",
       "priority": "P0",
-      "owner": "antigravity",
-      "status": "blocked_founder_auth",
-      "title": "Verify hosted synthetic due-wallet monitor execution",
-      "acceptance": "Persisted synthetic alert evidence; no real funds; clean up monitoring"
+      "owner": "founder",
+      "status": "blocked_write_only_secrets",
+      "title": "Execute authorized synthetic due-wallet monitor test via scripts/verify-synthetic-monitor.mjs",
+      "acceptance": "Operator runs scripts/verify-synthetic-monitor.mjs with DEMO_ACCESS_TOKEN + CRON_SECRET (Vercel write-only secrets) to capture redacted processed>=1, Neon alert persistence, duplicate suppression, and DELETE cleanup evidence"
     },
     {
       "id": "TG-003",
       "priority": "P0",
       "owner": "founder",
-      "status": "awaiting_approval",
-      "title": "Approve final demo publication and hackathon submission",
-      "acceptance": "Actual public demo link and submission receipt; no duplicates"
+      "status": "awaiting_demo_video",
+      "title": "Deliver <=180s public demo video URL and complete post-gate merge and single hackathon submission",
+      "acceptance": "Verified public demo link (<=180s), verified candidate merge, and captured single submission receipt with zero duplicates"
     },
     {
       "id": "TG-004",

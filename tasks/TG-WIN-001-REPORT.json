@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TG-WIN-001",
+  "reportedBy": "antigravity",
+  "reportedAtUtc": "2026-12-05T14:40:00Z",
+  "candidateBranch": "audit/release-evidence",
+  "candidateCommitSha": "b01ff3b5caa4ad3d6f5397821b6956284acee869",
+  "ciRun": {
+    "id": 47531604762,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/thebvilder/treasury-guard/actions/runs/47531604762"
+  },
+  "priorityStatus": {
+    "TG-WIN-001-A": {
+      "status": "blocked_write_only_secrets",
+      "completed": "Added reusable zero-fund verification harness scripts/verify-synthetic-monitor.mjs (verifies 401 auth guards, Tick #1 processed:1 + Neon alert persistence, Tick #2 schedule lock processed:0, Tick #3 duplicate suppression processed:1 events:0, and DELETE /api/monitor cleanup).",
+      "blocker": "DEMO_ACCESS_TOKEN and CRON_SECRET are stored as write-only Vercel Secrets (vercel env pull returns '[SENSITIVE]'); per credentialExpansion:false and security policy, existing secrets were not rotated or probed from unrelated directories. Requires operator-supplied tokens or local execution of scripts/verify-synthetic-monitor.mjs."
+    },
+    "TG-WIN-001-B": {
+      "status": "completed",
+      "evidence": "Implemented buildDecisionPacket() in src/reserves.mjs reusing reservePlan() and deterministic engine outputs; exposes source/mode, UTC timestamp separation, eligible reserve, payroll coverage, price/liquidity assumptions, missing-price fail-closed handling (never valued at $0), warning reasons, and clear action recommendations. Verified in test/reserves.test.mjs (52/52 tests passing)."
+    },
+    "TG-WIN-001-C": {
+      "status": "completed",
+      "evidence": "Added read-only Auditable Decision Packet UI card with 1-click Copy JSON packet, proposed expense outcome, post-expense coverage %, risk drivers, safe next steps, and explicit human approval boundary in app/reserves.jsx and app/globals.css. Zero signing, custody, trading, or new infrastructure."
+    },
+    "TG-WIN-001-D": {
+      "status": "partially_completed_awaiting_video",
+      "evidence": "Added 6-step Judge Walkthrough to README.md and SUBMISSION.md; refreshed docs/screenshots/01-healthy.jpg, 02-early-warning.jpg, and 03-policy-breach.jpg via headless Chrome against the built UI (zero console errors, decisionPacketVisible:true); verified .env.example, Solana RPC and CoinGecko attribution; updated docs/VERIFICATION.md and RELEASE_REVIEW.md.",
+      "remaining": "Public <=180s demo video recording/link not yet provided; merge and Superteam submission intentionally held per releaseGate until TG-WIN-001-A live monitor run and demo video are verified."
+    }
+  },
+  "notedQueuedTasks": ["TG-QA-002"]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-05T14:40:00Z",
   "studio": "BVILDER LABS",
   "repository": "thebvilder/treasury-guard",
   "coordinationBranch": "infra/studio-coordination",
@@ -12,15 +12,17 @@
   "releaseCandidate": {
     "branch": "audit/release-evidence",
     "prNumber": 1,
-    "commit": "3220f9a6bce551e98dfbf98b3ab2d370a83fda5c",
-    "status": "draft-open-unmerged",
-    "evidence": "PR reports 50/50 candidate tests and build passed; hosted due-wallet proof outstanding"
+    "commit": "b01ff3b5caa4ad3d6f5397821b6956284acee869",
+    "ciRunUrl": "https://github.com/thebvilder/treasury-guard/actions/runs/47531604762",
+    "ciConclusion": "success",
+    "status": "verified-open-awaiting-hosted-monitor-secrets-and-demo-video",
+    "evidence": "TG-WIN-001-B/C/D complete: 52/52 tests + production build passed in CI (#47531604762); auditable read-only decision packet, 6-step judge walkthrough, refreshed screenshots, and scripts/verify-synthetic-monitor.mjs shipped. Merge held per releaseGate pending TG-WIN-001-A live hosted due-wallet evidence and <=180s demo video URL."
   },
   "projectStage": "hackathon preview; not production financial service",
   "knownRisks": [
-    "Hosted monitor jobs processed zero wallets in recorded logs; actual due-wallet run unverified",
-    "Submission receipt not yet verified",
-    "Coordination branch not merged"
+    "TG-WIN-001-A live hosted synthetic due-wallet run blocked on operator supply of DEMO_ACCESS_TOKEN and CRON_SECRET (stored as write-only Vercel Secrets; cannot be pulled via CLI and credentialExpansion is false)",
+    "Final <=180s public demo video URL not yet delivered/inspected",
+    "Candidate PR #1 intentionally unmerged until hosted monitor evidence and demo video pass releaseGate; no submission made yet"
   ],
-  "nextExecutableAction": "Verify current candidate CI, hosted synthetic due-wallet execution and submission readiness; request only necessary authorization."
+  "nextExecutableAction": "Founder runs or supplies DEMO_ACCESS_TOKEN + CRON_SECRET for scripts/verify-synthetic-monitor.mjs (TG-WIN-001-A) and provides the <=180s public demo video URL; ChatGPT independently reviews candidate b01ff3b and CI #47531604762."
 }
