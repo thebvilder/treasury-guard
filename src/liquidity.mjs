@@ -1,6 +1,6 @@
 import {isAddress} from './solana.mjs';
 export const WRAPPED_SOL='So11111111111111111111111111111111111111112';
-function positive(x){if(x===null||x===undefined||x==='')return null;const n=Number(x);return Number.isFinite(n)&&n>=0?n:null;}
+function positive(x){if(typeof x!=='number'&&(typeof x!=='string'||x.trim()===''))return null;const n=Number(x);return Number.isFinite(n)&&n>=0?n:null;}
 export async function getPoolDepth(mint,{key=process.env.COINGECKO_API_KEY,fetcher=fetch}={}){
  if(!isAddress(mint))throw new Error('Invalid token mint');
  if(!key)throw new Error('CoinGecko key not configured');

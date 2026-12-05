@@ -62,7 +62,7 @@ The original 28 automated tests passed; subsequent product changes expand automa
 3. **Hypothetical stress test:** Select **02 Early warning** (`15%` hypothetical USDC drop → `93.5%` projected coverage) and **03 Not enough for staff pay** (`$0.83` USDC → `91.3%` coverage, $870 shortfall). Scenarios are labeled simulations, not forecasts.
 4. **Proactive alert trail:** Inspect **Problems and what to check** and **Past warnings** to trace alert transitions (`NEW`, `LEVEL CHANGED`, `FIXED`) and deterministic vs AI-prioritized recommendations.
 5. **Deterministic approval decision packet:** Test spending **$1,500** (`POLICY WOULD BLOCK`, `95.0%` post-expense coverage, $500 shortfall) versus **$500** (`ELIGIBLE FOR HUMAN REVIEW`, `105.0%` post-expense coverage). Copy the structured JSON decision packet to inspect provenance, risk drivers, safe next steps, and the explicit human approval boundary.
-6. **Honest limitations:** Single-operator hackathon preview; read-only analysis with zero signing, custody, or automated transfers; hosted GitHub Actions logs currently record `processed:0` until an operator runs `scripts/verify-synthetic-monitor.mjs` with preview secrets.
+6. **Honest limitations:** Single-operator hackathon preview; read-only analysis with zero signing, custody, or automated transfers; hosted GitHub Actions logs currently record `processed:0` until an operator runs the isolated preview fixture verifier (`scripts/verify-synthetic-fixture.mjs`) against an independently attested isolated Neon branch.
 
 ## Screenshots
 All three images are fresh captures of the updated public simulated demo (including the Auditable Decision Packet).

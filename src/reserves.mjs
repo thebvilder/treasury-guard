@@ -6,7 +6,7 @@ export function parseUsd(input){
  const cents=Number(whole)*100+Number(frac.padEnd(2,'0'));
  return Number.isSafeInteger(cents)&&cents>0&&cents<=100000000000?cents:null;
 }
-const cents=(n,round)=>Number.isFinite(n)&&n>=0&&n<=1e12?round(n*100):null;
+const cents=(n,round)=>Number.isFinite(n)&&n>=0&&n<=1e12?round(Number((n*100).toPrecision(15))):null;
 const usd=n=>n===null?null:n/100;
 const roundPct=n=>Number.isFinite(n)?Number((n*100).toFixed(1)):null;
 

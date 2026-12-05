@@ -32,7 +32,7 @@ The dashboard tests proposed expenses against a minimum payroll reserve and prod
 3. **Hypothetical stress:** Step through *Early warning* (`93.5%` projected coverage) and *Not enough for staff pay* (`91.3%`, $870 shortfall).
 4. **Proactive alert trail:** Review active warning reasons, rule/AI action recommendations, and the *Past warnings* transition timeline.
 5. **Deterministic approval decision:** Compare $1,500 (`POLICY WOULD BLOCK`) vs $500 (`ELIGIBLE FOR HUMAN REVIEW`) and inspect or copy the JSON decision packet with its human approval boundary.
-6. **Limitations:** Single-operator preview, read-only architecture, best-effort scheduler timing, and verified automated/unit tests (`52/52`) alongside the reusable `scripts/verify-synthetic-monitor.mjs` harness for live protected due-wallet verification.
+6. **Limitations:** Single-operator preview, read-only architecture, best-effort scheduler timing, and verified automated/unit tests (`88/88`) alongside the isolated preview-only `/api/synthetic-fixture` endpoint and `scripts/verify-synthetic-fixture.mjs` runner for live isolated due-wallet verification.
 
 ## Assistant and fast public demo
 The public demo is computed locally with the same risk engine, and the assistant supports spending, reserve planning, asset breakdowns, data explanations, hypothetical shocks and limited follow-ups. Optional Groq interpretation routes unclear questions to verified calculations behind a daily public cap. It does not generate financial numbers or execute trades.

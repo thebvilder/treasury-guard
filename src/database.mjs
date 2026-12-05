@@ -1,7 +1,8 @@
 import {neon} from '@neondatabase/serverless';
 import {readFile} from 'node:fs/promises';
 import {isAddress} from './solana.mjs';
-const DEV_ORG='913efac1-22f1-4b39-aee8-ac6515d35f15';
+export const DEV_ORG='913efac1-22f1-4b39-aee8-ac6515d35f15';
+export const DEV_ORG_NAME='Treasury Guard development';
 export function connectDatabase(connectionString=process.env.DATABASE_URL){
  if(!connectionString)throw Error('Database is not configured');
  const u=new URL(connectionString);
@@ -14,7 +15,8 @@ export async function migrate(sql){
  const statements=source.replace(/^\s*--.*$/gm,'').split(';').map(s=>s.trim()).filter(s=>s&&!['BEGIN','COMMIT'].includes(s));
  await sql.transaction(statements.map(s=>sql.query(s)));
 }
-export function databaseStore(sql,{organizationId=DEV_ORG,organizationName='Treasury Guard development'}={}){
+export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_ORG_NAME}={}){
+ if(typeof organizationId!=='string'||!organizationId.trim()||typeof organizationName!=='string'||!organizationName.trim())throw Error('Invalid organization scope');
  const valid=wallet=>{if(!isAddress(wallet))throw Error('Invalid public wallet');};
  return {
   async load(wallet){

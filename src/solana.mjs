@@ -13,7 +13,7 @@ export async function getWallet(wallet,{rpcUrl=process.env.SOLANA_RPC_URL||'http
   const res=await fetcher(rpcUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id,method,params}),signal:AbortSignal.timeout(15000),redirect:'error'});
   if(!res.ok)throw new Error('Solana RPC HTTP '+res.status);
   const b=await res.json();
-  if(b.error||b.id!==id||!b.result||!Number.isSafeInteger(b.result.context?.slot))throw new Error('Solana RPC invalid result: '+method);
+  if(!b||typeof b!=='object'||Array.isArray(b)||b.error||b.id!==id||!b.result||!Number.isSafeInteger(b.result.context?.slot))throw new Error('Solana RPC invalid result: '+method);
   return b.result;
  }
  const cfg={commitment:'confirmed'};
