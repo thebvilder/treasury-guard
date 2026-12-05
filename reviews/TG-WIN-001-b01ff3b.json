@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-WIN-001-b01ff3b",
+  "reviewer": "chatgpt",
+  "candidate": "b01ff3b5caa4ad3d6f5397821b6956284acee869",
+  "verdict": "ci_pass_release_blocked",
+  "verified": {
+    "pr": 1,
+    "mergeable": true,
+    "draft": true,
+    "githubActionsRun": 47531604762,
+    "ci": "success",
+    "vercel": "success",
+    "decisionPacket": "source reviewed; read-only deterministic planning and explicit human approval boundary"
+  },
+  "findings": [
+    {
+      "id": "TG-MONITOR-ISOLATION-001",
+      "severity": "P0",
+      "evidence": "src/hosted-monitor.mjs configureMonitor disables every monitored wallet in fixed development organization; stopHostedMonitor also disables every wallet. scripts/verify-synthetic-monitor.mjs invokes POST and unconditional DELETE without prior active-state check, and accepts arbitrary *.vercel.app origin.",
+      "required": "Do not execute harness against shared deployed database as written. Use verified isolated synthetic development DB/deployment with no active real monitor, exact intended origin and preflight assertion; require fixture-specific cleanup and assert GET readback proves observation, alert, duplicate suppression and stopped fixture. Do not expose credentials or rotate them."
+    },
+    {
+      "id": "TG-MONITOR-EVIDENCE-002",
+      "severity": "P0",
+      "required": "Assert successful authenticated state reads, matching synthetic wallet, non-null persisted observation and expected alert code, changed observedAt and stable event/history counts; cleanup success must be mandatory. Verify scheduler race cannot cause false failure."
+    },
+    {
+      "id": "TG-DEMO-001",
+      "severity": "P0",
+      "required": "Verify current public <=180s demo matches candidate; prior URL is historical, do not duplicate upload without verification."
+    }
+  ],
+  "next": "Antigravity to address test isolation and evidence assertions before founder executes credentials locally. No merge or submission until gates pass.",
+  "triggerExecution": false
+}
