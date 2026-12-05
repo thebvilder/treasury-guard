@@ -18,13 +18,21 @@ The Analyst API provides SOL and token-mint valuations, timestamped price observ
 Read-only RPC requests obtain native SOL and SPL/Token-2022 holdings, grouped by mint address. Frozen tokens are excluded from available reserves. No private keys, signing, payments or custody are used.
 
 ## Autonomous agent
-GitHub Actions invokes an authenticated hosted scan endpoint. Each scan captures wallet and market data, evaluates deterministic policies, compares observations with prior alerts, asks GPT-OSS 20B via Groq to prioritize bounded findings, and saves the result and transitions in Neon. The agent cannot override policy calculations or execute transactions. A manually dispatched GitHub Actions run completed successfully; two later clock-triggered workflow requests completed successfully; actual wallet processing in those scheduled runs was not verified. Scheduling is subject to GitHub delays.
+GitHub Actions invokes an authenticated hosted scan endpoint. Each scan captures wallet and market data, evaluates deterministic policies, compares observations with prior alerts, asks GPT-OSS 20B via Groq to prioritize bounded findings, and saves the result and transitions in Neon. The agent cannot override policy calculations or execute transactions. A manually dispatched GitHub Actions run completed successfully; two later clock-triggered workflow requests completed successfully; all three checked logs returned processed:0; no due wallet was processed in those runs. Scheduling is subject to GitHub delays.
 
 ## Demo story
 A fictional business has $26,000 in crypto, with $11,000 designated for $10,000 staff pay. A proposed $1,500 expense from that fund would leave $9,500 and a $500 gap. The assistant explains the result, and a $500 alternative leaves the fund adequately covered in the example. No spending occurs. A separate hypothetical USDC price-drop test shows potential payroll shortfalls. These are labeled simulations, not predictions.
 
-## Protected reserves (policy simulation)
-The dashboard tests proposed expenses against a minimum payroll reserve and shows whether the policy would block them. An eligible demo expense can receive simulated human approval. This illustrates business continuity protection without changing balances, locking funds or executing transactions. Real enforcement is future work.
+## Protected reserves & auditable decision packet (policy simulation)
+The dashboard tests proposed expenses against a minimum payroll reserve and produces a lightweight, copyable **read-only decision packet** containing data provenance (simulation vs live source and timestamp), eligible reserve and payroll coverage, price and liquidity assumptions, deterministic risk drivers, safe next steps, and an explicit human approval boundary. Missing or stale prices fail closed and are never valued at $0. No signing, custody, wallet locks, or financial execution exist in this preview; real enforcement is future work.
+
+## Judge walkthrough
+1. **Payroll reserve:** Inspect $11,000 payroll-eligible USDC vs $10,000 payday (`110.0%` coverage, $1,000 headroom; SOL excluded).
+2. **Real data provenance:** Verify explicit separation between simulated demo and live Solana RPC + CoinGecko observations with UTC timestamps and pool-reserve screening disclaimers.
+3. **Hypothetical stress:** Step through *Early warning* (`93.5%` projected coverage) and *Not enough for staff pay* (`91.3%`, $870 shortfall).
+4. **Proactive alert trail:** Review active warning reasons, rule/AI action recommendations, and the *Past warnings* transition timeline.
+5. **Deterministic approval decision:** Compare $1,500 (`POLICY WOULD BLOCK`) vs $500 (`ELIGIBLE FOR HUMAN REVIEW`) and inspect or copy the JSON decision packet with its human approval boundary.
+6. **Limitations:** Single-operator preview, read-only architecture, best-effort scheduler timing, and verified automated/unit tests (`52/52`) alongside the reusable `scripts/verify-synthetic-monitor.mjs` harness for live protected due-wallet verification.
 
 ## Assistant and fast public demo
 The public demo is computed locally with the same risk engine, and the assistant supports spending, reserve planning, asset breakdowns, data explanations, hypothetical shocks and limited follow-ups. Optional Groq interpretation routes unclear questions to verified calculations behind a daily public cap. It does not generate financial numbers or execute trades.

@@ -108,6 +108,27 @@ label{font-size:12px;color:#bcc9b8}
 .protection-bar{height:11px;background:#425043}
 .protection-legend{font-size:11px}.protection-decision.allowed{border-color:#779b65}.protection-decision.blocked{border-color:#986266}
 .protection-decision .section-head strong{font-size:14px}.protection-result{font-size:13px}
+.decision-packet{margin:14px 0;padding:15px;border:1px solid #354437;background:#121813;border-radius:12px}
+.decision-packet .section-head{margin-bottom:12px}
+.decision-packet h4{margin:0;font-size:15px;letter-spacing:-.025em}
+.packet-copy{background:#232f25;color:#d6e6cf;border:1px solid #455945;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:600}
+.packet-copy:hover{border-color:var(--green);background:#2e3e30}
+.packet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.packet-meta>div{background:#171e18;border:1px solid #2b352c;border-radius:9px;padding:10px}
+.packet-meta strong{display:block;font-size:12px;margin:4px 0;color:var(--text)}
+.packet-meta span{display:block;font-size:10px;color:var(--muted);line-height:1.45}
+.packet-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.packet-label{font-size:9px;letter-spacing:.12em;font-weight:700;color:#99aa98;margin-bottom:7px}
+.packet-ok{font-size:12px;color:#b8d7ae;margin:0}
+.packet-list,.packet-steps{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#c3cec0}
+.packet-list li strong{display:block;font-size:12px;color:var(--warning)}
+.packet-list li strong.driver-critical{color:var(--danger)}
+.packet-list li span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.packet-list li em{display:block;font-style:normal;font-size:11px;color:#bfe5ad;margin-top:3px}
+.approval-boundary{margin-top:10px;padding:9px 11px;border-radius:8px;border:1px solid #445a44;background:#1a251c}
+.approval-boundary strong{display:block;font-size:11px;color:var(--green);margin-bottom:3px}
+.approval-boundary small{font-size:10px;line-height:1.45}
+@media(max-width:760px){.packet-meta,.packet-columns{grid-template-columns:1fr}}
 .columns{gap:14px}.lower{margin-top:14px}
 .donut>div{background:var(--card)}.donut small{font-size:10px;color:#bac6b8}
 .allocation-legend>div>span:nth-child(2){color:#ced9cb}.asset-row{font-size:13px}.asset-header{font-size:11px}

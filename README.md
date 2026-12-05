@@ -18,7 +18,7 @@ Open http://localhost:3000 and select See how it works. The three illustrative s
 - Read-only wallet monitoring, market valuations, concentration, liquidity and payroll stress.
 - Configurable risk policies; autonomous alerts; grounded explanations, no custody or trading.
 - CoinGecko Analyst API supplies market data; Solana RPC supplies native and SPL balances. The CoinGecko client is implemented and mock-tested; live market data and read-only Solana RPC are verified. Solana mint-address pricing is now implemented and live-tested with USDC. Unknown or stale token prices remain unpriced.
-- The combined treasury scan, pool-reserve exposure screen, risk engine, Next.js UI, Groq ranking and PostgreSQL persistence are implemented. Hosted live scan and authenticated scheduled endpoint were verified with a synthetic address. See [verification evidence](docs/VERIFICATION.md). The recurring GitHub workflow has been configured and a manually dispatched Actions run was verified end-to-end.
+- The combined treasury scan, pool-reserve exposure screen, risk engine, Next.js UI, Groq ranking and PostgreSQL persistence are implemented. Hosted live scan and authenticated scheduled endpoint were verified with a synthetic address. See [verification evidence](docs/VERIFICATION.md). The recurring GitHub workflow has been configured and three Actions requests succeeded; their logs returned processed:0.
 ## Demo
 A founder has payroll due. Current eligible reserves cover payroll, but a clearly labelled hypothetical shock can reveal a potential shortfall. The engine generates an alert before current coverage falls below policy. Scenario results are not forecasts. Stablecoin eligibility is configurable and does not establish liquidity or guaranteed redemption.
 ## Security
@@ -42,7 +42,7 @@ Vercel Hobby cron has daily frequency limits. The included GitHub Actions workfl
 Do not use with real customers until independent tenant auth, isolation, privacy review, and rate-limit/security testing have been completed.
 
 ## Evidence
-The original 28 automated tests passed; subsequent product changes expand automated coverage. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The default public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. GitHub Actions workflow run 1 completed successfully and persisted a synthetic scan and Groq-prioritized alert; the test monitor was stopped. Two clock-triggered workflow runs (#3 and #4) completed successfully, including the scheduled HTTP request. Their active-wallet processing counts were not verified.
+The original 28 automated tests passed; subsequent product changes expand automated coverage. The public site, simulated demo, protected live API, and a manually invoked hosted scheduled endpoint were verified. The synthetic monitor is disabled and its history preserved. The default public demo is deterministic and free of provider usage; the private live path uses actual data and Groq ranking. Three GitHub Actions requests completed successfully (runs #1, #3, and #4). A December 5 log review confirmed processed:0 for each. Earlier separately recorded hosted scan evidence is not proof of processing by these workflow runs.
 
 
 ## How CoinGecko API is used
@@ -56,8 +56,16 @@ The original 28 automated tests passed; subsequent product changes expand automa
 - Token identity comes from mint addresses; frozen token amounts are excluded from eligible reserves.
 - No private keys, transactions, signing, custody or payments.
 
+## Judge walkthrough (3-minute evaluation path)
+1. **Payroll reserve baseline:** Open the public preview (`https://treasury-guard-seven.vercel.app/`). The example business holds $26,000 total ($15,000 SOL + $11,000 USDC), with only USDC designated as payroll-eligible against a $10,000 payday (`110.0%` coverage, $1,000 headroom).
+2. **Real data provenance & missing-price discipline:** Review the **Auditable Decision Packet** inside *Protect staff pay*. Demo mode is explicitly labeled as an illustrative simulation with no live timestamp; live read-only scans record exact Solana RPC + CoinGecko sources and UTC timestamps, never value missing or stale prices at $0, and treat pool reserves strictly as screening proxies.
+3. **Hypothetical stress test:** Select **02 Early warning** (`15%` hypothetical USDC drop → `93.5%` projected coverage) and **03 Not enough for staff pay** (`$0.83` USDC → `91.3%` coverage, $870 shortfall). Scenarios are labeled simulations, not forecasts.
+4. **Proactive alert trail:** Inspect **Problems and what to check** and **Past warnings** to trace alert transitions (`NEW`, `LEVEL CHANGED`, `FIXED`) and deterministic vs AI-prioritized recommendations.
+5. **Deterministic approval decision packet:** Test spending **$1,500** (`POLICY WOULD BLOCK`, `95.0%` post-expense coverage, $500 shortfall) versus **$500** (`ELIGIBLE FOR HUMAN REVIEW`, `105.0%` post-expense coverage). Copy the structured JSON decision packet to inspect provenance, risk drivers, safe next steps, and the explicit human approval boundary.
+6. **Honest limitations:** Single-operator hackathon preview; read-only analysis with zero signing, custody, or automated transfers; hosted GitHub Actions logs currently record `processed:0` until an operator runs `scripts/verify-synthetic-monitor.mjs` with preview secrets.
+
 ## Screenshots
-All three images are actual captures of the public deployed simulated demo.
+All three images are fresh captures of the updated public simulated demo (including the Auditable Decision Packet).
 
 | Healthy reserves | Early warning | Modeled breach |
 |---|---|---|
@@ -77,4 +85,4 @@ Test a proposed expense against a minimum payroll reserve, see how much remains,
 ## Performance and verification
 The fictional dashboard calculates its starting state and all three scenarios locally from the shared risk engine. There are zero demo API requests for initial render or scenario switching. The live wallet scan remains a real authenticated Solana/CoinGecko request. Public AI interpretation is optional, capped daily using a shared Neon counter, and never receives wallet holdings or keys. Only the question text is sent with opt-in.
 
-Latest upgrade verification (3 Dec 2026): 47 automated tests passed locally. The deployed public interface was exercised for spending headroom, blocked and allowable expenses, a contextual follow-up, the early-warning scenario, a real optional Groq interpretation, and the critical payroll answer. The public demo uses no network for its scenario calculations. These are not customer outcomes or a benchmark of full browser load speed.
+Baseline verification (5 Dec 2026): 48 automated tests passed from clean commit c1059d3, and the production build succeeded. The deployed public interface was exercised for spending headroom, blocked and allowable expenses, a contextual follow-up, the early-warning scenario, a real optional Groq interpretation, and the critical payroll answer. The public demo uses no network for its scenario calculations. These are not customer outcomes or a benchmark of full browser load speed.
