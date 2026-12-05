@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TG-WIN-001",
+  "recipient": "antigravity",
+  "status": "queued_for_manual_engineering_review",
+  "executionMode": "not_authorized_for_phase1_runner",
+  "candidate": "3220f9a6bce551e98dfbf98b3ab2d370a83fda5c",
+  "goal": "Build to win the Long Tail AI Agents track with reproducible proactive treasury risk evidence and crisp UX, not scope inflation.",
+  "founderAuthorization": {
+    "syntheticProtectedPreviewTest": true,
+    "candidateMergeAfterVerification": true,
+    "finalHackathonSubmissionAfterVerification": true,
+    "paidServices": false,
+    "realFunds": false,
+    "credentialExpansion": false
+  },
+  "priorities": [
+    {
+      "id": "TG-WIN-001-A",
+      "priority": "P0",
+      "action": "Run one authorized synthetic due-wallet monitor test against protected preview. Prove processed >= 1, persisted observation and alert, duplicate suppression on next tick, cleanup or pause fixture. Preserve redacted evidence and distinguish simulation from live data."
+    },
+    {
+      "id": "TG-WIN-001-B",
+      "priority": "P0",
+      "action": "Make each decision auditable: source and timestamp, eligible reserve, payroll coverage, price and liquidity assumptions, reason for warning, clear action recommendation. Never treat missing prices as zero or invent figures. Reuse existing deterministic engine."
+    },
+    {
+      "id": "TG-WIN-001-C",
+      "priority": "P1",
+      "action": "Add lightweight read-only decision packet with proposed expense outcome, risk drivers, safe next steps and explicit human approval boundary. No signing, custody, real trades or untested enforcement. Prefer existing modules and tests; avoid new infrastructure."
+    },
+    {
+      "id": "TG-WIN-001-D",
+      "priority": "P0",
+      "action": "Judge walkthrough: payroll reserve, real data provenance, hypothetical stress, proactive alert trail, deterministic approval decision, and limitations. Verify <=180s public demo link, README screenshots, .env.example, Solana and CoinGecko attribution. Update the candidate with evidence, run targeted tests and build, then report exact SHA and CI."
+    }
+  ],
+  "releaseGate": "Only merge the verified candidate after the authorized checks pass; submission must match verified public build and accessible demo, and receipt must be captured. No duplicate submissions.",
+  "budget": "Zero incremental spending; avoid repeated builds and exploratory redesign; reuse verified results; report only meaningful deltas.",
+  "sources": [
+    "https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data",
+    "https://github.com/thopatevijay/stableguard",
+    "https://docs.squads.so/main/navigating-your-squad/treasury"
+  ],
+  "privacy": "Public coordination record; no founder personal information or credentials."
+}
