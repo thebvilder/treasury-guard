@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "STUDIO-EXEC-001",
+  "recipient": "antigravity",
+  "status": "queued_for_manual_engineering_review",
+  "executionMode": "not_authorized_for_phase1_runner",
+  "priority": "P0",
+  "goal": "Close the execution gap once, without widening permissions or changing production.",
+  "dependsOn": [
+    "TG-SYNC-002"
+  ],
+  "scope": "Develop and prove deterministic phase-2 execution in isolated disposable workspace only. Do not install or enable a new live runner or grant new privileges.",
+  "acceptance": [
+    "Read existing pinned sync implementation and current approvals. Preserve phase-1 runtime unchanged.",
+    "Design typed allowlisted task kinds, fixed pre-reviewed commands, exact repository/ref/path binding, sender trust and replay protection. Remote free text is inert. No arbitrary shell, credentials, funds, external messaging or production changes.",
+    "Prototype a disposable-repository task handler for a fixed local verification command; prove task accepted, execution produces signed or commit-linked evidence, independent verification, deduplication, timeouts, lock contention, modified input rejection and failure cleanup.",
+    "Provide exact one-time activation requirements and permission delta for independent review. Do not activate unattended engineering writes until separately approved.",
+    "Continue existing TG-WIN-001 and TG-QA-002 without duplicates; review findings in reviews/TG-WIN-001-b01ff3b.json before any live monitoring. Report only material deltas."
+  ],
+  "budget": "Zero incremental spending; reuse current tooling; one consolidated handoff.",
+  "triggerExecution": false
+}
