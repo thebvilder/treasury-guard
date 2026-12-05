@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05",
+  "studio": "BVILDER LABS",
+  "repository": "thebvilder/treasury-guard",
+  "coordinationBranch": "infra/studio-coordination",
+  "production": {
+    "branch": "main",
+    "commit": "c1059d37fef5a765728d6d45d4884a2f77daacc0",
+    "deploymentUrl": "https://treasury-guard-seven.vercel.app/"
+  },
+  "releaseCandidate": {
+    "branch": "audit/release-evidence",
+    "prNumber": 1,
+    "commit": "3220f9a6bce551e98dfbf98b3ab2d370a83fda5c",
+    "status": "draft-open-unmerged",
+    "evidence": "PR reports 50/50 candidate tests and build passed; hosted due-wallet proof outstanding"
+  },
+  "projectStage": "hackathon preview; not production financial service",
+  "knownRisks": [
+    "Hosted monitor jobs processed zero wallets in recorded logs; actual due-wallet run unverified",
+    "Submission receipt not yet verified",
+    "Coordination branch not merged"
+  ],
+  "nextExecutableAction": "Verify current candidate CI, hosted synthetic due-wallet execution and submission readiness; request only necessary authorization."
+}
