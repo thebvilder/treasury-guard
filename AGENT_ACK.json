@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TG-SYNC-001",
+  "agentId": "antigravity",
+  "acknowledgedAtUtc": "2026-12-05T12:38:56Z",
+  "observedSourceCommitSha": "eac4d31717f60924b4246c2b26aebd9ed370317a",
+  "status": "acknowledged",
+  "scope": "read-only coordination handshake",
+  "blocker": null,
+  "notes": "Retrieved AGENT_HANDOFF.json directly from origin/infra/studio-coordination. Zero application code modified; release PR untouched."
+}
