@@ -26,6 +26,6 @@ GitHub Actions reported scheduled runs [#3](https://github.com/thebvilder/treasu
 
 ## Audit update — December 5
 - Clean commit: 48 tests and production build passed.
-- Candidate audit branch: 50 tests and production build passed, with a new CI verification workflow.
+- Candidate audit branch (`TG-WIN-001`): **52/52 tests** and production build passed, with CI verification workflow, auditable read-only decision packet, refreshed UI screenshots, 6-step judge walkthrough, and `scripts/verify-synthetic-monitor.mjs`.
 - Targeted Git history scan found no common secret patterns in 35 commits; not exhaustive.
-- Hosted live active-wallet processing remains a release evidence gap; do not claim it based on empty scheduler requests.
+- Open release gates before merge & submission: (1) execute `scripts/verify-synthetic-monitor.mjs` with operator-supplied `DEMO_ACCESS_TOKEN` + `CRON_SECRET` (write-only Vercel Secrets) to record live hosted `processed >= 1` + duplicate suppression evidence; (2) deliver and inspect final `<= 180s` public demo video link; (3) merge verified candidate and capture single hackathon submission receipt.
