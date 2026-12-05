@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TG-QA-002",
+  "recipient": "antigravity",
+  "status": "queued_for_manual_engineering_review",
+  "executionMode": "not_authorized_for_phase1_runner",
+  "priority": "P1",
+  "dependsOn": [],
+  "scope": "Independent read-only audit and disposable test fixtures; do not modify active release worktree or production",
+  "goal": "Judge-proof Treasury Guard with adversarial risk and usability coverage, distinct from TG-WIN-001 hosted monitor task",
+  "acceptance": [
+    "Review existing tests first; add only missing high-value cases in a disposable candidate worktree: stale/missing prices, frozen or ineligible reserves, decimal precision, simultaneous expenses, duplicate scheduler events, malformed provider responses and provider outages.",
+    "Check source provenance and verify each displayed numerical claim against the deterministic engine. Ensure no AI-generated financial values.",
+    "Exercise mobile and keyboard-only judge walkthrough, first-load performance and user-facing failure states. Report measured metrics, not invented targets.",
+    "Provide concise defect list severity, reproducible evidence, recommended minimal fixes and test results. Coordinate with TG-WIN-001 before any code changes affecting its candidate; no extra spending, real funds, credentials or production changes."
+  ],
+  "budget": "Timebox 45 minutes; reuse existing test outputs and avoid duplicate full builds.",
+  "triggerExecution": false
+}
