@@ -7,7 +7,7 @@
 - Core numerical demo and proposed-payment calculations are internally consistent; separate spending and price scenarios must not be conflated.
 ## Open issues
 1. Latest video has not been delivered and independently inspected; prior export had placeholders and likely missing narration. Do not submit it.
-2. Clock-triggered calls have now been verified on runs #3 and #4; both completed the scheduled request. Their active-wallet processing counts have not been verified. The prior manual invocation verified a processed synthetic scan.
+2. Clock-triggered calls have now been verified on runs #3 and #4; both completed the scheduled request. December 5 log review found processed:0 in all three runs, including the earlier manual invocation. Active-wallet processing remains unverified.
 3. README screenshots are genuine but predate the simplified copy; refresh before submission.
 4. Product remains single-operator preview; no real wallet locks, production tenant isolation, or customer adoption evidence. Do not claim these.
 5. Free hackathon CoinGecko access ends 31 December 2026; commercial licensing and costs require separate validation.
@@ -22,4 +22,10 @@ Live demo, public repository, publicly viewable video <=3 minutes, README setup/
 Source: https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data
 
 ## Clock-triggered workflow evidence (3 Dec 2026)
-GitHub Actions reported scheduled runs [#3](https://github.com/thebvilder/treasury-guard/actions/runs/47037388056) and [#4](https://github.com/thebvilder/treasury-guard/actions/runs/47055477013) as successful; each job and its Request scheduled scan step completed successfully. This confirms clock-triggered requests, not active-wallet processing counts. The earlier manual invocation verified a processed synthetic scan.
+GitHub Actions reported scheduled runs [#3](https://github.com/thebvilder/treasury-guard/actions/runs/47037388056) and [#4](https://github.com/thebvilder/treasury-guard/actions/runs/47055477013) as successful; each job and its Request scheduled scan step completed successfully. This confirms clock-triggered requests; all three logs returned processed:0.
+
+## Audit update — December 5
+- Clean commit: 48 tests and production build passed.
+- Candidate audit branch: 50 tests and production build passed, with a new CI verification workflow.
+- Targeted Git history scan found no common secret patterns in 35 commits; not exhaustive.
+- Hosted live active-wallet processing remains a release evidence gap; do not claim it based on empty scheduler requests.

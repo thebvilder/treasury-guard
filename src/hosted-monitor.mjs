@@ -22,17 +22,16 @@ export async function hostedState(){
 export async function stopHostedMonitor(){
  const sql=connectDatabase();await sql.query('UPDATE monitored_wallets SET enabled=false WHERE organization_id=$1',[ORG]);
 }
-export async function hostedTick(){
- const sql=connectDatabase();
+export async function hostedTick({sql=connectDatabase(),storeFactory=databaseStore,monitor=monitorOnce,explain=explainScan}={}){
  // Advance schedule atomically before processing: concurrent ticks cannot claim the same job.
  const rows=await sql.query(`WITH due AS (
  SELECT id FROM monitored_wallets WHERE organization_id=$1 AND enabled AND next_scan_at<=now() ORDER BY next_scan_at LIMIT 1 FOR UPDATE SKIP LOCKED
  ) UPDATE monitored_wallets w SET next_scan_at=now()+make_interval(secs=>GREATEST(w.interval_seconds,300)) FROM due WHERE w.id=due.id RETURNING w.address,w.policy`,[ORG]);
  if(!rows.length)return {processed:0};
- const row=rows[0],store=databaseStore(sql);
+ const row=rows[0],store=storeFactory(sql);
  const previous=await store.load(row.address);
- const scan=await monitorOnce({wallet:row.address,policy:row.policy,previous});
- scan.brief=scan.events.length||!previous?.brief?await explainScan(scan):previous.brief;
+ const scan=await monitor({wallet:row.address,policy:row.policy,previous});
+ scan.brief=scan.events.length||!previous?.brief?await explain(scan):previous.brief;
  await store.save(row.address,scan,row.policy);
  return {processed:1,events:scan.events.length};
 }
