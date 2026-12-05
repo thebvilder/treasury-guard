@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-001-3220f9a",
+  "reviewer": "chatgpt",
+  "reviewedAt": "2026-12-05T13:24:34Z",
+  "repository": "thebvilder/treasury-guard",
+  "candidateCommit": "3220f9a6bce551e98dfbf98b3ab2d370a83fda5c",
+  "pullRequest": {
+    "number": 1,
+    "state": "open",
+    "draft": true,
+    "mergeable": true,
+    "merged": false
+  },
+  "checks": {
+    "githubActions": {
+      "runId": 47493204026,
+      "conclusion": "success"
+    },
+    "vercel": "success"
+  },
+  "verdict": "candidate_ci_verified_not_release_approved",
+  "limitations": [
+    "50/50 local tests reported in PR, not independently rerun here",
+    "Hosted active due-wallet persistence remains unverified; prior scheduler logs reported processed:0",
+    "Final demo publication and submission receipt remain unverified"
+  ],
+  "next": "TG-002: authorized protected preview synthetic due-wallet validation; no real funds, no production change. TG-003 remains founder-gated.",
+  "triggerExecution": false
+}
