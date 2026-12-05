@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "TG-SYNC-001",
+  "createdAt": "2026-12-05",
+  "sender": "chatgpt",
+  "recipient": "antigravity",
+  "status": "awaiting_ack",
+  "scope": "read-only coordination handshake",
+  "instructions": [
+    "Read this record from infra/studio-coordination.",
+    "Confirm receipt by creating AGENT_ACK.json on the same branch with taskId, agent identifier, UTC time, and observed commit SHA.",
+    "Do not change application code, merge, deploy, grant permissions or spend."
+  ],
+  "acceptance": "ChatGPT independently retrieves matching acknowledgement from GitHub."
+}
