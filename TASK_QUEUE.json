@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-05",
+  "tasks": [
+    {
+      "id": "TG-001",
+      "priority": "P0",
+      "owner": "chatgpt",
+      "status": "ready_for_review",
+      "title": "Verify release evidence and current PR checks",
+      "branch": "audit/release-evidence",
+      "acceptance": "Current CI and commit verified; limitations documented"
+    },
+    {
+      "id": "TG-002",
+      "priority": "P0",
+      "owner": "antigravity",
+      "status": "blocked_founder_auth",
+      "title": "Verify hosted synthetic due-wallet monitor execution",
+      "acceptance": "Persisted synthetic alert evidence; no real funds; clean up monitoring"
+    },
+    {
+      "id": "TG-003",
+      "priority": "P0",
+      "owner": "founder",
+      "status": "awaiting_approval",
+      "title": "Approve final demo publication and hackathon submission",
+      "acceptance": "Actual public demo link and submission receipt; no duplicates"
+    },
+    {
+      "id": "TG-004",
+      "priority": "P1",
+      "owner": "antigravity",
+      "status": "ready_for_review",
+      "title": "Integrate coordination files after release review",
+      "branch": "infra/studio-coordination",
+      "acceptance": "Schema validation and CI pass; approved non-production PR"
+    }
+  ]
+}
