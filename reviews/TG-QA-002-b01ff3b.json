@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-QA-002-b01ff3b",
+  "candidate": "b01ff3b5caa4ad3d6f5397821b6956284acee869",
+  "verdict": "release_blocked",
+  "verifiedFindings": [
+    {
+      "id": "TG-QA-002-01",
+      "severity": "P0",
+      "detail": "Candidate app/page.jsx still renders reserve/stressedReserve numeric KPIs without reserveIncomplete guard; src/assistant.mjs holdings/compare/stress can render partial amounts as money."
+    },
+    {
+      "id": "TG-QA-002-02",
+      "severity": "P0",
+      "detail": "Candidate app/page.jsx computes donut and legend p.value/total despite incomplete valuation and risk engine nulling weights."
+    }
+  ],
+  "required": "Integrate fixes into the current candidate only after re-running reported QA tests against b01ff3b; ensure unknown amounts/allocations labeled unknown, and no fabricated percentages. Keep prior monitor isolation and demo gates.",
+  "reportedNotVerified": "Local QA commit 4c53048 and other P1 findings not accessible on GitHub yet. Push isolated QA evidence branch.",
+  "triggerExecution": false
+}
