@@ -49,3 +49,8 @@ Executed `scripts/verify-synthetic-fixture.mjs` live against the authenticated V
 | GitHub Actions CI | Push run `#47631477249` SUCCESS; PR run `#47631482771` SUCCESS |
 
 Note: The earlier 3 GitHub Actions scheduled pings on `main` (`47015242501`, `47037388056`, `47055477013`) remain accurately documented as `processed: 0`. Active due-wallet execution, locking, alert deduplication, and clean teardown are now verified live on `ab26926` via the attested isolated Neon preview fixture above.
+
+## Final narrated demo verification — 6 Dec 2026
+- **Hosted URL:** https://youtu.be/6OdWlZjrTeI (published on branded studio channel **BVILDER LABS** `@thebvilderlabs`, `UC4yVd8qKSjwrDvQFwJbFceg`; viewable by anyone with the link).
+- **Local master artifact:** `exports/treasury-guard-final-demo.mp4` (`SHA-256: f9c6781ec2314033cfd1f48addeab6c89b072208bda80b55e908bef23d02eb9b`, `163.98s` / 2m 44s `<= 180s`, `1920×1080` 30fps H.264 + stereo AAC, `-19.38 dBFS` RMS / `-4.17 dBFS` peak).
+- **Unauthenticated playback check:** Verified via YouTube oEmbed and unauthenticated watch player response (`playabilityStatus: "OK"`, `playableInEmbed: true`, `lengthSeconds: "164"`, `isPrivate: false`, `author: "BVILDER LABS"`, `videoFormatCount: 9`, `audioFormatCount: 2`).

@@ -3,6 +3,7 @@
 **Project:** Treasury Guard by BVILDER LABS
 **Live application:** https://treasury-guard-seven.vercel.app/
 **Repository:** https://github.com/thebvilder/treasury-guard
+**Demo video (2m 44s, BVILDER LABS):** https://youtu.be/6OdWlZjrTeI
 **Track:** AI Agents
 
 ## What it does
@@ -43,5 +44,5 @@ Single-operator authorized live preview; not multi-tenant production software. P
 ## Submission assets
 - Live app and public repository: above.
 - Verification: docs/VERIFICATION.md.
-- Demo video: pending recording and public upload.
+- Demo video: https://youtu.be/6OdWlZjrTeI (`164s` / 2m 44s, 1080p30 H.264 + stereo AAC, published on `BVILDER LABS` `@thebvilderlabs`, unauthenticated playback verified `playabilityStatus: OK`).
 - Dashboard screenshots: docs/screenshots/01-healthy.jpg, 02-early-warning.jpg, and 03-policy-breach.jpg.
