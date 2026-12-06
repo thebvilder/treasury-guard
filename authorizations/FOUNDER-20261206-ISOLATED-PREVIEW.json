@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "authorizationId": "FOUNDER-20261206-ISOLATED-PREVIEW",
+  "authorizedAt": "2026-12-06",
+  "status": "authorized",
+  "scope": "Existing release tasks only; no duplicate tasks. Provision and bind isolated least-privilege preview database connections and authentication credentials at zero additional cost; no production credential reuse, real funds, production website cutover or secret sharing. No new access grants outside the isolated preview scope. All secrets entered through provider secret stores, never GitHub or chat.",
+  "taskId": "TG-WIN-001-A",
+  "candidate": "7381ad799b9183eb2256eed94c783776fc529c10",
+  "next": "Use existing authorized provider sessions. Independently establish free isolated Neon branch/role and exact protected Vercel preview, attest identity, run synthetic fixture verifier, verify cleanup and shared-data invariance. Verify matching public <=180s demo, then merge only verified latest candidate and submit once, capture receipt. Stop on actual paid/authentication blockers."
+}
