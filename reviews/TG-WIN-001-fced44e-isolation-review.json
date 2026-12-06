@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-WIN-001-fced44e-isolation-review",
+  "candidate": "fced44e4d5d93a04867d3b1d358afc630f5a0ad6",
+  "status": "ci_green_live_gate_held",
+  "evidence": {
+    "ciRun": 47618170144,
+    "pushRun": 47618165685,
+    "ciConclusion": "success",
+    "verifiedSource": [
+      "Legacy shared-org harness exits 1 without network access.",
+      "New route is preview/enable flag, exact HTTPS origin, token and fixture-identity gated; all fixture wallet writes include organization ID/name and wallet scope.",
+      "Verifier asserts first persisted observation and alert, immediate schedule lock, re-due dedup and cleanup readback."
+    ]
+  },
+  "remainingGate": [
+    {
+      "severity": "P0",
+      "finding": "verifyFixtureDatabaseIsolation checks expected DB and role only when supplied; bypass_rls is returned but not rejected; a different URL does not prove distinct Neon branch. Attestation is called only during enable, not tick/re_due/cleanup. devOrgUntouched is returned without a before/after assertion.",
+      "required": "Before any live mutation verify separate endpoint/branch and least-privilege role using provider metadata without exposing secrets. Require expected identity, reject bypass-RLS/privileged role, attest before each mutating action, and prove shared-dev rows unchanged. Test missing expected identity, same branch with alternate URL, bypass RLS, config drift."
+    },
+    {
+      "severity": "P1",
+      "finding": "Cleanup deletes fixture wallet and readback asserts wallet absent; fixture organization row remains. Confirm full fixture-owned data cleanup and failure reporting; guard concurrent tick/cleanup re-creation."
+    }
+  ],
+  "next": "Existing TG-WIN-001-A only; no new task. Do not run against shared database. Do not merge/submission until live evidence and matching <=180s demo verified."
+}
