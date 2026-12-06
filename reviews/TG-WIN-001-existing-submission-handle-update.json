@@ -1,0 +1,15 @@
+{
+  "taskId": "TG-WIN-001",
+  "reviewId": "TG-WIN-001-existing-submission-handle-update",
+  "date": "2026-12-06",
+  "founderConfirmedXHandle": "thebvilderlabs",
+  "githubLogin": "thebvilder",
+  "submission": {
+    "status": "existing entry reported by Antigravity; no duplicate",
+    "demoUrl": "https://youtu.be/6OdWlZjrTeI",
+    "action": "Update existing entry in place with current verified demo and release evidence, correct X handle, preserve existing tweet URL unless verified replacement is necessary and authorized."
+  },
+  "website": {
+    "action": "Correct stale public X links to https://x.com/thebvilderlabs in approved isolated branch; do not rename GitHub login or cut over website."
+  }
+}
