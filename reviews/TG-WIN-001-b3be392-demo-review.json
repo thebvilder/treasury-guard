@@ -1,0 +1,25 @@
+{
+  "reviewId": "TG-WIN-001-b3be392-demo-review",
+  "taskId": "TG-WIN-001",
+  "candidate": "b3be392dc91b5b11bccb07032da770592195482c",
+  "date": "2026-12-06",
+  "verified": {
+    "head": true,
+    "prCi": 47639458392,
+    "conclusion": "success",
+    "diff": "UI evidence and documentation updated; no fixture implementation changes in this commit."
+  },
+  "reportedNotIndependentlyInspected": {
+    "demoDurationSeconds": 163.98,
+    "resolution": "1920x1080",
+    "narrated": true,
+    "localPath": "exports/treasury-guard-final-demo.mp4"
+  },
+  "remaining": [
+    "Inspect actual final video and confirm public or otherwise permitted judge-accessible URL.",
+    "Update stale SUBMISSION.md demo status; confirm candidate and CI after update.",
+    "Verify no existing submission; merge and submit once only under existing founder authorization."
+  ],
+  "status": "HOLD",
+  "noDuplicateTask": true
+}
