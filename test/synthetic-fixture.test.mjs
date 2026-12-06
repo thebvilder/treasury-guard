@@ -316,9 +316,9 @@ function createStatefulMockDb({
         .map(e => ({type: e.event_type, key: e.alert_key, at: e.observed_at, alert: e.alert}));
     }
 
-    // Existing-only save (createIfMissing: false) — NEVER creates org or wallet!
+    // Existing-only save step 1 (createIfMissing: false) — inserts scan without creating org/wallet!
     if (q.includes('SELECT mw.id FROM monitored_wallets mw') && q.includes('AS wallet_found')) {
-      const [orgId, orgName, address, observedAt, reportJson, liqJson, alertsJson, briefJson, eventsJson] = params;
+      const [orgId, orgName, address, observedAt, reportJson, liqJson, alertsJson, briefJson] = params;
       const org = organizations.get(orgId);
       const w = wallets.get(`${orgId}:${address}`);
       if (!org || org.name !== orgName || !w) {
@@ -342,6 +342,18 @@ function createStatefulMockDb({
         scan.alerts = JSON.parse(alertsJson);
         scan.brief = JSON.parse(briefJson);
       }
+      if (onMutate) onMutate('tick_save', {organizations, wallets, scans, alertEvents});
+      return [{wallet_found: 1, scan_id: scan.id}];
+    }
+
+    // Existing-only save step 2 (RLS-safe sequential statement inside same transaction)
+    if (q.startsWith('INSERT INTO alert_events(scan_id,alert_key,event_type,observed_at,alert)')) {
+      const [orgId, orgName, address, observedAt, eventsJson] = params;
+      const org = organizations.get(orgId);
+      const w = wallets.get(`${orgId}:${address}`);
+      if (!org || org.name !== orgName || !w) return [];
+      const scan = scans.find(s => s.wallet_id === w.id && s.observed_at === observedAt);
+      if (!scan) return [];
       for (const ev of JSON.parse(eventsJson)) {
         const dup = alertEvents.some(e => e.scan_id === scan.id && e.alert_key === ev.key && e.event_type === ev.type);
         if (!dup) {
@@ -354,8 +366,7 @@ function createStatefulMockDb({
           });
         }
       }
-      if (onMutate) onMutate('tick_save', {organizations, wallets, scans, alertEvents});
-      return [{wallet_found: 1, scan_id: scan.id}];
+      return [];
     }
 
     throw Error('Unhandled mock SQL query: ' + q);

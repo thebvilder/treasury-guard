@@ -29,7 +29,7 @@ export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_O
   async save(wallet,state,policy){
    valid(wallet);if(!policy||!state.at)throw Error('Missing policy or observation time');
    if(!createIfMissing){
-    const existingOnlySql=`WITH w AS (
+    const insertScanSql=`WITH w AS (
      SELECT mw.id FROM monitored_wallets mw
      JOIN organizations o ON o.id=mw.organization_id
      WHERE o.id=$1 AND o.name=$2 AND mw.address=$3
@@ -39,16 +39,20 @@ export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_O
      SELECT id,$4::timestamptz,$5::jsonb,$6::jsonb,$7::jsonb,$8::jsonb FROM w
      ON CONFLICT(wallet_id,observed_at) DO UPDATE SET report=EXCLUDED.report,liquidity=EXCLUDED.liquidity,alerts=EXCLUDED.alerts,brief=EXCLUDED.brief
      RETURNING id
-    ), e AS (
-     INSERT INTO alert_events(scan_id,alert_key,event_type,observed_at,alert)
-     SELECT s.id,ev.key,ev.type,ev.at::timestamptz,ev.alert FROM s CROSS JOIN jsonb_to_recordset($9::jsonb) AS ev(key text,type text,at text,alert jsonb)
-     ON CONFLICT(scan_id,alert_key,event_type) DO NOTHING
-     RETURNING id
     )
     SELECT (SELECT count(*)::int FROM w) AS wallet_found, (SELECT id FROM s LIMIT 1) AS scan_id`;
+    const insertEventsSql=`INSERT INTO alert_events(scan_id,alert_key,event_type,observed_at,alert)
+     SELECT s.id,ev.key,ev.type,ev.at::timestamptz,ev.alert
+     FROM scans s
+     JOIN monitored_wallets mw ON mw.id=s.wallet_id
+     JOIN organizations o ON o.id=mw.organization_id
+     CROSS JOIN jsonb_to_recordset($5::jsonb) AS ev(key text,type text,at text,alert jsonb)
+     WHERE o.id=$1 AND o.name=$2 AND mw.address=$3 AND s.observed_at=$4::timestamptz
+     ON CONFLICT(scan_id,alert_key,event_type) DO NOTHING`;
     const results=await sql.transaction([
      sql.query('SELECT id FROM organizations WHERE id=$1 AND name=$2 FOR UPDATE',[organizationId,organizationName]),
-     sql.query(existingOnlySql,[organizationId,organizationName,wallet,state.at,JSON.stringify(state.report),JSON.stringify(state.liquidity),JSON.stringify(state.alerts),JSON.stringify(state.brief??null),JSON.stringify(state.events??[])])
+     sql.query(insertScanSql,[organizationId,organizationName,wallet,state.at,JSON.stringify(state.report),JSON.stringify(state.liquidity),JSON.stringify(state.alerts),JSON.stringify(state.brief??null)]),
+     sql.query(insertEventsSql,[organizationId,organizationName,wallet,state.at,JSON.stringify(state.events??[])])
     ]);
     const persisted=Number(results?.[1]?.[0]?.wallet_found??0)>0;
     return {persisted};
