@@ -1,0 +1,45 @@
+{
+  "reviewId": "TG-WIN-001-ab26926-live-review",
+  "taskId": "TG-WIN-001-A",
+  "candidate": "ab26926ef821868cc359c339760c8fc782e15c2e",
+  "date": "2026-12-06",
+  "independentlyVerified": {
+    "branchHead": true,
+    "prWorkflowRun": 47631482771,
+    "conclusion": "success",
+    "targetedDiff": "Scoped existing-only scan and alert-event writes now sequential in same transaction, retaining organization lock and no recreation.",
+    "prState": "open draft"
+  },
+  "reportedLiveEvidence": {
+    "source": "Founder-provided Antigravity execution report; not independently rerun",
+    "authorization": "FOUNDER-20261206-ISOLATED-PREVIEW",
+    "fixtureId": "080b6ce2-ede8-47d2-a9a0-f9cd5eae7aec",
+    "authGuard": 401,
+    "leastPrivilegeVerified": true,
+    "tick1": {
+      "processed": 1,
+      "events": 1,
+      "observations": 1
+    },
+    "tick2": {
+      "processed": 0,
+      "events": 0
+    },
+    "tick3": {
+      "processed": 1,
+      "events": 0,
+      "observations": 2,
+      "historyUnchanged": true
+    },
+    "cleanup": {
+      "fullyAbsent": true,
+      "deletedWallets": 1,
+      "deletedOrganizations": 1,
+      "deletedObservations": 2,
+      "deletedEvents": 1
+    },
+    "devOrgUnchanged": true
+  },
+  "releaseGate": "HOLD: candidate-matching public narrated <=180s demo URL, update submission evidence, verify latest CI and no prior submission; merge and submit once only after gates pass.",
+  "next": "Continue existing TG-DEMO-001; no duplicate assignment. Do not use legacy shared DB harness. Record redacted machine evidence and distinguish isolated preview from production monitoring."
+}
