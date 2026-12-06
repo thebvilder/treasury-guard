@@ -1,0 +1,11 @@
+{
+  "reviewId": "TG-WIN-001-demo-url-6OdWlZjrTeI",
+  "taskId": "TG-WIN-001",
+  "candidate": "b3be392dc91b5b11bccb07032da770592195482c",
+  "date": "2026-12-06",
+  "demoUrl": "https://youtu.be/6OdWlZjrTeI",
+  "source": "Founder-provided link after upload",
+  "status": "pending independent signed-out playback verification",
+  "localArtifactSha256": "f9c6781ec2314033cfd1f48addeab6c89b072208bda80b55e908bef23d02eb9b",
+  "next": "Verify signed-out playback, title/channel, duration and narration. Update submission docs, verify latest CI, then authorized merge, live deployment verification and single submission if no existing entry. No duplicate task."
+}
