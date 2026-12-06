@@ -1,0 +1,24 @@
+{
+  "taskId": "TG-WIN-001",
+  "reviewId": "TG-WIN-001-submission-receipt-20261206",
+  "release": "b4a9f4025e26f962021af03aa1aac29ed4a9b528",
+  "independentlyVerified": {
+    "mainHead": true,
+    "bvilderPreviewHandleCommit": "f9ec8f818a32176763b795982d3a3fa006c37347",
+    "previewReadmeX": "https://x.com/thebvilderlabs"
+  },
+  "reportedSubmission": {
+    "source": "Antigravity report supplied by founder",
+    "persistedAt": "2026-12-06T14:23:42Z",
+    "listing": "https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data",
+    "account": "thebvilder",
+    "activeEntries": 1,
+    "updatedExisting": true,
+    "demo": "https://youtu.be/6OdWlZjrTeI",
+    "xHandle": "thebvilderlabs",
+    "tweetVerificationRetained": true,
+    "evidence": "final_step_104.png (local screenshot not independently available)"
+  },
+  "status": "release verified by GitHub; existing submission update reported persisted; do not resubmit",
+  "remaining": "No Treasury Guard engineering action; GitHub profile social link requires founder update. BVILDER LABS production cutover remains held; actual interactive OAuth and cross-run publication safety remain open."
+}
