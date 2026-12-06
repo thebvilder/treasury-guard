@@ -14,6 +14,15 @@ function assertExactHttpsOrigin(rawOrigin){
  return base.origin;
 }
 
+function assertStepIsolation(stepName,payload){
+ if(!payload?.isolation||payload.isolation.leastPrivilegeVerified!==true||payload.isolation.isSuperuser!==false||payload.isolation.bypassRls!==false){
+  throw Error(`${stepName} failed least-privilege DB isolation attestation`);
+ }
+ if(!payload?.devOrgProof||payload.devOrgProof.devOrgUnchanged!==true){
+  throw Error(`${stepName} failed shared development organization unchanged proof`);
+ }
+}
+
 export async function runSyntheticFixtureVerification({origin,token,fetcher=fetch,payrollUsd=10000,env=process.env}={}){
  const exactOrigin=assertExactHttpsOrigin(origin);
  if(typeof token!=='string'||token.length<32){
@@ -54,6 +63,7 @@ export async function runSyntheticFixtureVerification({origin,token,fetcher=fetc
 
  let fixtureId=null;
  let wallet=null;
+ let expectedIdentity=null;
  let runError=null;
  let cleanupError=null;
 
@@ -63,18 +73,26 @@ export async function runSyntheticFixtureVerification({origin,token,fetcher=fetc
   if(!enabled.ok||!enabled.json?.fixtureId||!enabled.json?.wallet){
    throw Error(`Fixture enable failed: HTTP ${enabled.status} ${redactSecrets(enabled.json?.reason||enabled.json?.error||'',secretEnv)}`);
   }
+  assertStepIsolation('enable',enabled.json);
   fixtureId=enabled.json.fixtureId;
   wallet=enabled.json.wallet;
+  expectedIdentity={
+   database:enabled.json.isolation.database,
+   role:enabled.json.isolation.role,
+   endpoint:enabled.json.isolation.endpoint,
+   neonBranchId:enabled.json.isolation.neonBranchId??null
+  };
   evidence.fixtureId=fixtureId;
   evidence.syntheticWalletRedacted=redactWallet(wallet);
   evidence.steps.enable={
    status:enabled.status,
    enabled:enabled.json.enabled===true,
-   isolation:enabled.json.isolation??null
+   isolation:enabled.json.isolation??null,
+   devOrgUnchanged:enabled.json.devOrgProof?.devOrgUnchanged===true
   };
 
   // 3. First due tick: processed === 1, persisted observation, PAYROLL_COVERAGE alert, opened history
-  const tick1=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet}});
+  const tick1=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet,expectedIdentity}});
   const s1=tick1.json?.state;
   const t1=tick1.json?.tick;
   const hasPayrollCoverage=(s1?.alerts??[]).some(a=>a.code==='PAYROLL_COVERAGE');
@@ -87,29 +105,36 @@ export async function runSyntheticFixtureVerification({origin,token,fetcher=fetc
    observationsCount:s1?.observationsCount??null,
    latestObservedAt:s1?.latestObservedAt??null,
    alertCodes:(s1?.alerts??[]).map(a=>`${a.code}:${a.severity}`),
-   historyCount:(s1?.history??[]).length
+   historyCount:(s1?.history??[]).length,
+   isolationAttested:tick1.json?.isolation?.leastPrivilegeVerified===true,
+   devOrgUnchanged:tick1.json?.devOrgProof?.devOrgUnchanged===true
   };
   if(!tick1.ok||t1?.processed!==1||!(t1?.events>=1)||!s1?.present||s1.wallet!==wallet||!(s1.observationsCount>=1)||!s1.latestObservedAt||!hasPayrollCoverage||!hasOpenedPayroll){
    throw Error('Tick #1 failed persistence/alert assertions');
   }
+  assertStepIsolation('tick1',tick1.json);
 
   // 4. Immediate second tick: atomic schedule lock => processed === 0
-  const tick2=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet}});
+  const tick2=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet,expectedIdentity}});
   evidence.steps.tick2ImmediateLock={
    status:tick2.status,
    processed:tick2.json?.tick?.processed??null,
-   events:tick2.json?.tick?.events??null
+   events:tick2.json?.tick?.events??null,
+   isolationAttested:tick2.json?.isolation?.leastPrivilegeVerified===true,
+   devOrgUnchanged:tick2.json?.devOrgProof?.devOrgUnchanged===true
   };
   if(!tick2.ok||tick2.json?.tick?.processed!==0){
    throw Error(`Immediate tick #2 expected processed:0, got ${tick2.json?.tick?.processed}`);
   }
+  assertStepIsolation('tick2',tick2.json);
 
   // 5. Re-due + third tick: processed === 1, events === 0, updated observedAt, same history count
-  const reDue=await req('/api/synthetic-fixture',{method:'POST',body:{action:'re_due',fixtureId,wallet}});
+  const reDue=await req('/api/synthetic-fixture',{method:'POST',body:{action:'re_due',fixtureId,wallet,expectedIdentity}});
   if(!reDue.ok||reDue.json?.reDue!==true){
    throw Error(`Fixture re-due failed: HTTP ${reDue.status}`);
   }
-  const tick3=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet}});
+  assertStepIsolation('re_due',reDue.json);
+  const tick3=await req('/api/synthetic-fixture',{method:'POST',body:{action:'tick',fixtureId,wallet,expectedIdentity}});
   const s3=tick3.json?.state;
   const t3=tick3.json?.tick;
   const observedAtUpdated=Boolean(s3?.latestObservedAt&&s3.latestObservedAt!==s1.latestObservedAt);
@@ -122,30 +147,55 @@ export async function runSyntheticFixtureVerification({origin,token,fetcher=fetc
    latestObservedAt:s3?.latestObservedAt??null,
    observedAtUpdated,
    historyCount:(s3?.history??[]).length,
-   historyUnchanged
+   historyUnchanged,
+   isolationAttested:tick3.json?.isolation?.leastPrivilegeVerified===true,
+   devOrgUnchanged:tick3.json?.devOrgProof?.devOrgUnchanged===true
   };
   if(!tick3.ok||t3?.processed!==1||t3?.events!==0||!observedAtUpdated||!historyUnchanged||!(s3?.observationsCount>s1.observationsCount)){
    throw Error('Tick #3 failed dedup/updated-observation assertions');
   }
+  assertStepIsolation('tick3',tick3.json);
  }catch(err){
   runError=err;
  }finally{
   if(fixtureId&&wallet){
    try{
-    const cleanup=await req('/api/synthetic-fixture',{method:'POST',body:{action:'cleanup',fixtureId,wallet}});
+    const cleanup=await req('/api/synthetic-fixture',{method:'POST',body:{action:'cleanup',fixtureId,wallet,expectedIdentity}});
     const readback=await req(`/api/synthetic-fixture?fixtureId=${encodeURIComponent(fixtureId)}&wallet=${encodeURIComponent(wallet)}`,{method:'GET'});
-    const absent=readback.ok&&readback.json?.state?.present===false;
+    const rbState=readback.json?.state;
+    const fullyAbsent=Boolean(
+     readback.ok&&
+     rbState?.fullyAbsent===true&&
+     rbState?.walletPresent===false&&
+     rbState?.organizationPresent===false&&
+     rbState?.observationsCount===0&&
+     rbState?.alertsCount===0&&
+     rbState?.eventsCount===0
+    );
     evidence.steps.cleanup={
      status:cleanup.status,
      ok:cleanup.ok,
      deletedCount:cleanup.json?.deletedCount??null,
+     deletedWalletsCount:cleanup.json?.deletedWalletsCount??null,
+     deletedOrganizationsCount:cleanup.json?.deletedOrganizationsCount??null,
+     deletedObservationsCount:cleanup.json?.deletedObservationsCount??null,
+     deletedEventsCount:cleanup.json?.deletedEventsCount??null,
      deletedWalletRedacted:cleanup.json?.deletedWallet?redactWallet(cleanup.json.deletedWallet):null,
      readbackStatus:readback.status,
-     presentAfterCleanup:readback.json?.state?.present??'unknown',
+     presentAfterCleanup:rbState?.walletPresent??'unknown',
+     organizationPresentAfterCleanup:rbState?.organizationPresent??'unknown',
+     observationsRemaining:rbState?.observationsCount??'unknown',
+     alertsRemaining:rbState?.alertsCount??'unknown',
+     eventsRemaining:rbState?.eventsCount??'unknown',
+     fullyAbsent,
+     isolationAttested:cleanup.json?.isolation?.leastPrivilegeVerified===true,
+     devOrgUnchanged:cleanup.json?.devOrgProof?.devOrgUnchanged===true,
      failureEvidence:cleanup.json?.cleanupFailed?cleanup.json.evidence:null
     };
-    if(!cleanup.ok||cleanup.json?.deletedCount!==1||!absent){
-     cleanupError=Error('Fixture cleanup failed or wallet remained present after cleanup');
+    if(!cleanup.ok||cleanup.json?.deletedWalletsCount!==1||cleanup.json?.deletedOrganizationsCount!==1||cleanup.json?.fullyAbsent!==true||!fullyAbsent){
+     cleanupError=Error('Fixture cleanup failed or residual fixture data remained after cleanup');
+    }else{
+     assertStepIsolation('cleanup',cleanup.json);
     }
    }catch(err){
     evidence.steps.cleanup={

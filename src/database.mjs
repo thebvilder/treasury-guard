@@ -15,7 +15,7 @@ export async function migrate(sql){
  const statements=source.replace(/^\s*--.*$/gm,'').split(';').map(s=>s.trim()).filter(s=>s&&!['BEGIN','COMMIT'].includes(s));
  await sql.transaction(statements.map(s=>sql.query(s)));
 }
-export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_ORG_NAME}={}){
+export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_ORG_NAME,createIfMissing=true}={}){
  if(typeof organizationId!=='string'||!organizationId.trim()||typeof organizationName!=='string'||!organizationName.trim())throw Error('Invalid organization scope');
  const valid=wallet=>{if(!isAddress(wallet))throw Error('Invalid public wallet');};
  return {
@@ -28,6 +28,31 @@ export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_O
   },
   async save(wallet,state,policy){
    valid(wallet);if(!policy||!state.at)throw Error('Missing policy or observation time');
+   if(!createIfMissing){
+    const existingOnlySql=`WITH w AS (
+     SELECT mw.id FROM monitored_wallets mw
+     JOIN organizations o ON o.id=mw.organization_id
+     WHERE o.id=$1 AND o.name=$2 AND mw.address=$3
+     FOR UPDATE OF mw
+    ), s AS (
+     INSERT INTO scans(wallet_id,observed_at,report,liquidity,alerts,brief)
+     SELECT id,$4::timestamptz,$5::jsonb,$6::jsonb,$7::jsonb,$8::jsonb FROM w
+     ON CONFLICT(wallet_id,observed_at) DO UPDATE SET report=EXCLUDED.report,liquidity=EXCLUDED.liquidity,alerts=EXCLUDED.alerts,brief=EXCLUDED.brief
+     RETURNING id
+    ), e AS (
+     INSERT INTO alert_events(scan_id,alert_key,event_type,observed_at,alert)
+     SELECT s.id,ev.key,ev.type,ev.at::timestamptz,ev.alert FROM s CROSS JOIN jsonb_to_recordset($9::jsonb) AS ev(key text,type text,at text,alert jsonb)
+     ON CONFLICT(scan_id,alert_key,event_type) DO NOTHING
+     RETURNING id
+    )
+    SELECT (SELECT count(*)::int FROM w) AS wallet_found, (SELECT id FROM s LIMIT 1) AS scan_id`;
+    const results=await sql.transaction([
+     sql.query('SELECT id FROM organizations WHERE id=$1 AND name=$2 FOR UPDATE',[organizationId,organizationName]),
+     sql.query(existingOnlySql,[organizationId,organizationName,wallet,state.at,JSON.stringify(state.report),JSON.stringify(state.liquidity),JSON.stringify(state.alerts),JSON.stringify(state.brief??null),JSON.stringify(state.events??[])])
+    ]);
+    const persisted=Number(results?.[1]?.[0]?.wallet_found??0)>0;
+    return {persisted};
+   }
    const sqlText=`WITH w AS (
     INSERT INTO monitored_wallets(organization_id,address,policy,enabled) VALUES ($1,$2,$3::jsonb,false)
     ON CONFLICT(organization_id,address) DO UPDATE SET policy=EXCLUDED.policy
@@ -45,6 +70,7 @@ export function databaseStore(sql,{organizationId=DEV_ORG,organizationName=DEV_O
     sql.query('INSERT INTO organizations(id,name) VALUES($1,$2) ON CONFLICT(id) DO NOTHING',[organizationId,organizationName]),
     sql.query(sqlText,[organizationId,wallet,JSON.stringify(policy),state.at,JSON.stringify(state.report),JSON.stringify(state.liquidity),JSON.stringify(state.alerts),JSON.stringify(state.brief??null),JSON.stringify(state.events??[])])
    ]);
+   return {persisted:true};
   }
  };
 }
