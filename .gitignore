@@ -11,3 +11,4 @@ policy.local.json
 
 .swc-cache/
 .vercel/
+exports/
