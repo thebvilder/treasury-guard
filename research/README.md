@@ -36,3 +36,11 @@ A warning starts a window ending at the first breach or after 30 days. The end d
 Keep persistent stress exposure visible as a planning measure. Evaluate fresh changes against independent event labels before claiming useful lead time or a false alarm rate. Real company validation requires timestamped obligations, accessible reserves, planned transfers and independently confirmed outcomes.
 
 For external daily snapshots, run `node scripts/replay.mjs coverage input.json`. Supply policy, optional horizonDays, and rows with UTC time in seconds and complete assets in the format accepted by src/risk.mjs. Use only prices and assumptions available at the time.
+
+## Field validation
+
+On 12 December 2026 a second finalized getMultipleAccounts read compared the 50 public addresses in native.json order against their archived balances. checkpoint.json holds that second read in lamports. The live check compares the same addresses with the original baseline. It cannot detect activity that nets to zero.
+
+The experimental benchmark uses marks.json, extracted from https://stablecoins.llama.fi/stablecoinprices for 2022–2025 UTC. Each date maps to prices in keys order. Missing or nonpositive marks break continuity. The sample includes assets chosen with knowledge of past incidents. No out-of-sample accuracy claim is warranted. This independent research rule does not run in the production wallet monitor.
+
+A downward crossing from at least $0.995 into [$0.98, $0.995) opens one watch. A cross below $0.98 on days 1–7 closes it as a hit. The watch otherwise expires after seven continuous days or remains unresolved on missing data. Each crossing from at least $0.98 to below it is counted, even during repeated fluctuations. Daily price marks are unverified against other venues. Run node --test test/evidence.test.mjs to reproduce counts.
