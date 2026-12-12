@@ -1,5 +1,5 @@
 // One alert per seven-day window. Never consult future prices to open a warning.
-export function benchmark(data,index){
+export function benchmark(data,index,threshold=null,horizon=7){
  const days=Object.keys(data).sort();
  const series=[];
  for(let t=Date.parse(days[0]);t<=Date.parse(days.at(-1));t+=86400000){
@@ -13,12 +13,14 @@ export function benchmark(data,index){
   if(price===null){pending=null;previous=null;continue;}
   if(previous!==null&&previous>=.98&&price<.98){
    const lead=pending?i-pending.i:null;
-   events.push({date,price,lead});
+   const reason=lead?'warned':previous>=.995?'Skipped warning band':series[i-2]?.price==null?'Previous data gap':'Already in warning band';
+   events.push({date,price,lead,previous,reason});
    if(pending)pending.outcome='hit';
    pending=null;
   }
-  if(pending&&i-pending.i>=7){pending.outcome='expired';pending=null;}
-  if(!pending&&previous!==null&&previous>=.995&&price<.995&&price>=.98){
+  if(pending&&i-pending.i>=horizon){pending.outcome='expired';pending=null;}
+  const trigger=threshold===null?previous!==null&&previous>=.995&&price<.995:price<threshold;
+  if(!pending&&trigger&&price>=.98){
    pending={date,i,price,outcome:'unknown'};
    signals.push(pending);
   }
