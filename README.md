@@ -97,3 +97,15 @@ Open /research for a read-only, fixed Solana sample and an interactive 2023 USDC
 The dashboard models 365 days of recurring payroll plus one immediate expense. Defaults are 14 days to payroll, every 30 days thereafter and zero other spend. Inputs only affect the browser scenario. The first gap is conditional on fixed balances before expenses, constant marks and no inflows. Incomplete eligible pricing blocks the projection.
 
 Scheduled monitoring stores up to 96 absolute native SOL balance changes in the scan report. It needs 12 prior intervals lasting 4–10 minutes each. A decline must reach both 1 SOL and 25% and exceed three times the prior median absolute change. These exploratory thresholds require prospective validation. Repeated active findings share one alert key. A resolved change means the latest interval stopped meeting the rule, without implying recovery of funds. One-off scans have no baseline.
+
+## Decision tools and optional notifications
+
+The dashboard compares payment timing before and after spending. It measures direct USDC reserve exposure and models a user-selected fraction becoming inaccessible across eligible reserves. This is a sensitivity test. It cannot discover hidden issuer or protocol dependencies. The March replay uses daily market marks with fictional obligations. Dashboard scenario edits stay local and do not update the scheduled policy.
+
+The first successful scheduled scan per UTC day records a policy summary. New or escalated findings can trigger additional messages. External delivery defaults off. Configure only approved server-side destinations on the monitoring deployment. Set TG_SEND_ENABLED=true with one or more of these groups.
+
+- Slack uses TG_SLACK_URL (incoming webhook).
+- Telegram uses TG_BOT_TOKEN and TG_CHAT_ID.
+- Resend uses TG_RESEND_KEY, TG_FROM (verified sender) and TG_TO.
+
+Amounts and policy findings go to every configured destination. No private keys are required. Inspect the authenticated tick response for per-channel success. Delivery is best effort after scan persistence. Failed sends are not retried automatically. No scheduled report is sent without an active monitor and successful tick.
