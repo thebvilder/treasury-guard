@@ -1,9 +1,20 @@
 # Treasury Guard
 Solana treasury risk intelligence for businesses. Long Tail AI Agents track.
 Live hackathon preview: https://treasury-guard-seven.vercel.app/
-Narrated demo video (2m 44s, BVILDER LABS): https://youtu.be/6OdWlZjrTeI
+Original narrated demo video (2m 44s, BVILDER LABS): https://youtu.be/6OdWlZjrTeI
 
 This is a working single-operator preview; it is not a production multi-tenant financial service.
+## Judge walkthrough · December 12
+
+1. [Compare two real scans](https://treasury-guard-seven.vercel.app/proof). Replay [finalized Solana balances and CoinGecko quotes](research/proof.json) through the same alert comparison code. The $600 threshold is fictional. No wallet connection or API key is needed for this replay.
+2. [Open the dashboard](https://treasury-guard-seven.vercel.app/). Compare $1,500 and $500 expenses against $11,000 set aside for $10,000 payroll. Inspect the decision packet. Select the early warning stage, then change the payment outlook and provider access slider.
+3. [Run the payment pilot](https://treasury-guard-seven.vercel.app/pilot) with fictional numbers. Compare a judgment with the first uncovered date. The local export excludes amounts.
+4. [Inspect the research](https://treasury-guard-seven.vercel.app/research#audit). Look for missed first drops and the live 50-wallet balance check. The experimental price rule stays outside live alerts.
+
+### Work built from December 1
+
+The hackathon build includes Solana wallet reads, CoinGecko valuation and pool checks, a policy engine, scheduled monitoring, optional model ranking, decision packets, the evidence replay and the local payment pilot. The public fictional scenario is separate from the protected operator mode. The [recorded scan replay](app/proof/page.jsx) runs without a model using the deterministic fallback. Test it with `node --test test/proof.test.mjs`.
+
 ## Run
 Install Node.js 20.9+ and npm, then run `npm ci` and `npm test`.
 ## Quick start — public demo without credentials

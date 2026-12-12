@@ -1,0 +1,219 @@
+1
+00:00:00,500 --> 00:00:03,225
+Payroll is due on Friday. A supplier needs
+
+2
+00:00:03,225 --> 00:00:06,340
+fifteen hundred dollars today. Can you pay both?
+
+3
+00:00:10,417 --> 00:00:12,878
+Meet Treasury Guard, a read only agent for
+
+4
+00:00:12,878 --> 00:00:15,457
+businesses holding funds on Solana. Here's a
+
+5
+00:00:15,457 --> 00:00:18,447
+fictional company with twenty six thousand dollars.
+
+6
+00:00:20,333 --> 00:00:22,126
+That balance looks comfortable.
+
+7
+00:00:22,126 --> 00:00:24,440
+But only eleven thousand dollars are set
+
+8
+00:00:24,440 --> 00:00:26,753
+aside for a ten thousand dollar payroll.
+
+9
+00:00:30,250 --> 00:00:32,845
+Enter the supplier payment. The reserve falls
+
+10
+00:00:32,845 --> 00:00:35,324
+to ninety five hundred dollars. You're five
+
+11
+00:00:35,324 --> 00:00:38,150
+hundred short, before anyone signs a transaction.
+
+12
+00:00:40,167 --> 00:00:42,709
+Try five hundred instead. That leaves ten
+
+13
+00:00:42,709 --> 00:00:45,437
+thousand five hundred. The payment qualifies
+
+14
+00:00:45,437 --> 00:00:48,227
+for human review. The agent can't move funds.
+
+15
+00:00:50,083 --> 00:00:52,290
+What if prices fall? A fifteen percent
+
+16
+00:00:52,290 --> 00:00:54,612
+shock takes the original reserve down to
+
+17
+00:00:54,612 --> 00:00:57,283
+nine thousand three hundred and fifty dollars.
+
+18
+00:00:57,283 --> 00:00:59,373
+That's a scenario, not a prediction.
+
+19
+00:01:00,000 --> 00:01:02,891
+Now switch to real data. Here's a public Solana
+
+20
+00:01:02,891 --> 00:01:06,089
+governance wallet. We captured two finalized balance
+
+21
+00:01:06,089 --> 00:01:08,980
+readings and paired them with CoinGecko prices.
+
+22
+00:01:09,917 --> 00:01:12,754
+Follow the math. Roughly ten SOL, multiplied by
+
+23
+00:01:12,754 --> 00:01:15,471
+the timestamped quote. We set a fictional six
+
+24
+00:01:15,471 --> 00:01:18,067
+hundred dollar target for this asset alone.
+
+25
+00:01:19,833 --> 00:01:22,345
+Watch the agent compare scans. The first
+
+26
+00:01:22,345 --> 00:01:24,856
+opens a shortfall alert. The second sees
+
+27
+00:01:24,856 --> 00:01:27,493
+the same condition and avoids a duplicate.
+
+28
+00:01:29,750 --> 00:01:32,931
+In monitored mode, the agent learns typical balance
+
+29
+00:01:32,931 --> 00:01:35,988
+changes. Rules calculate the numbers. An optional
+
+30
+00:01:35,988 --> 00:01:38,920
+language model ranks findings for the operator.
+
+31
+00:01:39,667 --> 00:01:42,399
+Back in the simulation, compare the next year
+
+32
+00:01:42,399 --> 00:01:44,645
+of payroll before and after spending.
+
+33
+00:01:44,645 --> 00:01:47,377
+The first uncovered payment is marked by day.
+
+34
+00:01:49,583 --> 00:01:52,128
+Now assume one provider restricts access.
+
+35
+00:01:52,128 --> 00:01:55,356
+Move the slider. The shortfall changes, and the team
+
+36
+00:01:55,356 --> 00:01:58,273
+can download a briefing with those assumptions.
+
+37
+00:01:59,500 --> 00:02:02,415
+For a second check, open the private pilot.
+
+38
+00:02:02,415 --> 00:02:05,262
+Enter settled funds, the proposed payment,
+
+39
+00:02:05,262 --> 00:02:07,770
+a minimum balance and upcoming bills.
+
+40
+00:02:09,417 --> 00:02:11,915
+The pilot identifies the first uncovered date.
+
+41
+00:02:11,915 --> 00:02:14,522
+A reviewer can compare the result with their own
+
+42
+00:02:14,522 --> 00:02:17,347
+assessment. The export leaves out financial amounts.
+
+43
+00:02:19,333 --> 00:02:21,868
+We also examined a hundred and forty six
+
+44
+00:02:21,868 --> 00:02:25,036
+transactions across fifty public treasury wallets.
+
+45
+00:02:25,036 --> 00:02:27,633
+Five large declines qualified for review.
+
+46
+00:02:29,250 --> 00:02:31,599
+One balance fell eighty three percent.
+
+47
+00:02:31,599 --> 00:02:34,009
+But six SOL had arrived the day before.
+
+48
+00:02:34,009 --> 00:02:35,801
+Context matters. A withdrawal
+
+49
+00:02:35,801 --> 00:02:37,470
+alone doesn't prove a loss.
+
+50
+00:02:39,167 --> 00:02:41,002
+We tested price warnings too.
+
+51
+00:02:41,002 --> 00:02:43,913
+The experimental rule missed the first drop in
+
+52
+00:02:43,913 --> 00:02:46,887
+our hourly replay. It stays out of live alerts.
+
+53
+00:02:49,083 --> 00:02:51,296
+Before the next payment, ask what it
+
+54
+00:02:51,296 --> 00:02:53,693
+leaves behind. Treasury Guard. Built by
+
+55
+00:02:53,693 --> 00:02:56,213
+BVILDER LABS for the Long Tail hackathon.
