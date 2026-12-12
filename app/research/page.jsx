@@ -1,3 +1,4 @@
+import Evidence from './evidence';
 import {screenNative} from '../../src/replay.mjs';
 import history from '../../research/native.json';
 import funding from '../../research/first-funding.json';
@@ -30,6 +31,7 @@ export default function Research(){
       </div>)}
       <p>Dates link to transactions. We selected the first 50 system-owned native treasury addresses holding at least 0.1 SOL in governance key order. This excludes depleted wallets and can bias the results.</p>
     </section>
+    <Evidence/>
     <Study/>
   </main>;
 }
