@@ -1,4 +1,5 @@
 'use client';
+import Decision from './decision';
 import {useState} from 'react';
 import {outlook} from '../src/intelligence.mjs';
 const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
@@ -19,6 +20,7 @@ export default function Outlook({scan}){
    </label>)}
   </div>
   <div aria-live="polite">{plan?<><p>Current prices · {label(plan.base)}</p><p>Hypothetical price drop · {label(plan.stress)}</p><strong>{plan.action}</strong></>:<p>Check reserve pricing, payroll, whole-day intervals and nonnegative spending.</p>}</div>
+  <Decision scan={scan} payroll={payroll} args={inputs.map(x=>x===''?NaN:Number(x))}/>
   <hr style={{border:'1px solid var(--line)',margin:'18px 0'}}/>
   <h3>Wallet activity</h3>
   <p>{scan.demo?'Behaviour checks require live monitoring.':b?.median==null?'Learning typical SOL changes. Requires 12 prior intervals of 4–10 minutes in continuous monitoring.':(b.unusual?'Unusual decline. Check approved transfers and fees. ':'')+'SOL change '+(-b.drop).toFixed(4)+' · Median absolute change '+b.median.toFixed(4)+' SOL. Balance movements alone cannot establish a loss.'}</p>

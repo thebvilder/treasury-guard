@@ -1,3 +1,4 @@
+import {digest,dispatch} from './dispatch.mjs';
 import {connectDatabase,databaseStore} from './database.mjs';
 import {monitorOnce} from './monitor.mjs';
 import {explainScan} from './agent.mjs';
@@ -32,6 +33,11 @@ export async function hostedTick({sql=connectDatabase(),storeFactory=databaseSto
  const previous=await store.load(row.address);
  const scan=await monitor({wallet:row.address,policy:row.policy,previous});
  scan.brief=scan.events.length||!previous?.brief?await explain(scan):previous.brief;
+ const day=new Date(scan.at).toISOString().slice(0,10);
+ if(previous?.report?.briefDay!==day)scan.report.dailyBrief=digest(scan,row.policy);
+ scan.report.briefDay=day;
  await store.save(row.address,scan,row.policy);
+ const delivery=await dispatch(scan);
+ if(delivery)return {processed:1,events:scan.events.length,delivery};
  return {processed:1,events:scan.events.length};
 }

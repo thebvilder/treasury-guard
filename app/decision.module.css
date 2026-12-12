@@ -1,0 +1,5 @@
+.box{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.box input{display:block;width:100%;accent-color:var(--green);margin:10px 0}
+.box a,.box summary{color:var(--green);cursor:pointer}
+.box pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0}
