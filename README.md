@@ -91,3 +91,9 @@ Baseline verification (5 Dec 2026): 48 automated tests passed from clean commit 
 ## Historical replay
 
 Open /research for a read-only, fixed Solana sample and an interactive 2023 USDC payroll scenario. [Methods, evidence and limitations](research/README.md).
+
+## Payment outlook and wallet activity
+
+The dashboard models 365 days of recurring payroll plus one immediate expense. Defaults are 14 days to payroll, every 30 days thereafter and zero other spend. Inputs only affect the browser scenario. The first gap is conditional on fixed balances before expenses, constant marks and no inflows. Incomplete eligible pricing blocks the projection.
+
+Scheduled monitoring stores up to 96 absolute native SOL balance changes in the scan report. It needs 12 prior intervals lasting 4–10 minutes each. A decline must reach both 1 SOL and 25% and exceed three times the prior median absolute change. These exploratory thresholds require prospective validation. Repeated active findings share one alert key. A resolved change means the latest interval stopped meeting the rule, without implying recovery of funds. One-off scans have no baseline.
