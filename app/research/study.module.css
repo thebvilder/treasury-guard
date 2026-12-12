@@ -1,0 +1,10 @@
+.study{max-width:890px;margin:auto;padding:48px 18px;font-size:16px}
+.study h1{font-size:clamp(32px,6vw,60px);letter-spacing:-.05em;margin:32px 0 0}
+.study a,.study small{color:var(--green);letter-spacing:.03em}
+.study section{background:var(--card);border:1px solid var(--line);padding:clamp(16px,4vw,36px);border-radius:18px;margin:24px 0}
+.study p{margin:16px 0}
+.entry{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.entry strong{color:var(--warning)}
+.study input{display:block;width:100%;margin:20px 0;accent-color:var(--green)}
+.strip{display:flex;height:28px;margin:18px 0}
+.strip i{flex:1}
