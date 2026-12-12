@@ -87,3 +87,13 @@ Test a proposed expense against a minimum payroll reserve, see how much remains,
 The fictional dashboard calculates its starting state and all three scenarios locally from the shared risk engine. There are zero demo API requests for initial render or scenario switching. The live wallet scan remains a real authenticated Solana/CoinGecko request. Public AI interpretation is optional, capped daily using a shared Neon counter, and never receives wallet holdings or keys. Only the question text is sent with opt-in.
 
 Baseline verification (5 Dec 2026): 48 automated tests passed from clean commit c1059d3, and the production build succeeded. The deployed public interface was exercised for spending headroom, blocked and allowable expenses, a contextual follow-up, the early-warning scenario, a real optional Groq interpretation, and the critical payroll answer. The public demo uses no network for its scenario calculations. These are not customer outcomes or a benchmark of full browser load speed.
+
+## Historical replay
+
+Open /research for a read-only, fixed Solana sample and an interactive 2023 USDC payroll scenario. [Methods, evidence and limitations](research/README.md).
+
+## Payment outlook and wallet activity
+
+The dashboard models 365 days of recurring payroll plus one immediate expense. Defaults are 14 days to payroll, every 30 days thereafter and zero other spend. Inputs only affect the browser scenario. The first gap is conditional on fixed balances before expenses, constant marks and no inflows. Incomplete eligible pricing blocks the projection.
+
+Scheduled monitoring stores up to 96 absolute native SOL balance changes in the scan report. It needs 12 prior intervals lasting 4–10 minutes each. A decline must reach both 1 SOL and 25% and exceed three times the prior median absolute change. These exploratory thresholds require prospective validation. Repeated active findings share one alert key. A resolved change means the latest interval stopped meeting the rule, without implying recovery of funds. One-off scans have no baseline.

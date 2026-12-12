@@ -1,4 +1,5 @@
 const actionCatalog={
+ UNUSUAL_SOL_DROP:'Reconcile the SOL change against approved transfers and fees.' ,
  CONCENTRATION:'Review concentration limits and exposure with the treasury owner.',
  PAYROLL_COVERAGE:'Verify the payroll obligation and available reserves with the finance team.',
  PROJECTED_PAYROLL_SHORTFALL:'Review the hypothetical stress scenario and contingency plan before payroll.',
@@ -7,6 +8,7 @@ const actionCatalog={
  POOL_DEPTH_EXPOSURE:'Request an executable liquidity assessment before relying on pool reserves.'
 };
 const descriptions={
+ UNUSUAL_SOL_DROP:'Native SOL fell by at least 25% and 1 SOL, exceeding three times the median absolute change between prior scans.',
  CONCENTRATION:'Asset weight exceeds the configured concentration threshold.',
  PAYROLL_COVERAGE:'Current priced eligible reserves fall below the configured payroll coverage target.',
  PROJECTED_PAYROLL_SHORTFALL:'Current coverage meets policy, but a hypothetical shock would reduce eligible reserves below the coverage target. This is not a forecast or an actual shortfall.',
