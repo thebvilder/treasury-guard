@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-WIN-001-0d61f63-field-validation",
+  "taskId": "TG-WIN-001",
+  "candidate": "0d61f63e7bc304c91af402e407458627fae1d1d5",
+  "date": "2026-12-12",
+  "kind": "review_only",
+  "status": "evidence_reviewed",
+  "independentlyVerified": {
+    "mergedPullRequests": [
+      {
+        "number": 3,
+        "mergeCommit": "242d762bcc7adbdbc8c8c6623e10ec65a9e522c5",
+        "workflowRun": 48963031935
+      },
+      {
+        "number": 4,
+        "mergeCommit": "0d61f63e7bc304c91af402e407458627fae1d1d5",
+        "workflowRun": 48965206898
+      }
+    ],
+    "workflowConclusion": "success",
+    "latestChecks": [
+      "npm test",
+      "npm run build",
+      "Vercel status"
+    ],
+    "archivedWalletComparison": {
+      "wallets": 50,
+      "changed": 0,
+      "checkpointSlot": 480576921
+    },
+    "historicalBenchmark": {
+      "alerts": 65,
+      "hit": 4,
+      "expired": 61,
+      "downwardCrossings": 19,
+      "crossingsWithPriorWatch": 4
+    }
+  },
+  "limitations": [
+    "Wallet comparison uses a saved finalized checkpoint and tests net SOL balances at two points. It cannot detect intervening activity or prove hosted persistence.",
+    "Benchmark uses retrospectively selected assets and daily marks. Results do not establish out-of-sample accuracy or live alert performance.",
+    "Briefing delivery defaults off in source. Runtime settings and actual delivery were outside this review. The brief day is persisted before provider delivery, so a failed send has no same-day retry in this flow."
+  ],
+  "next": "Use the reproduced counts and limitations in the existing judge walkthrough. For any remaining latest-SHA live gate, link protected isolated evidence with persisted observation and alert, duplicate suppression, fixture cleanup, and matching demo. Retain the existing submission receipt."
+}
