@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewId": "TG-WIN-001-ce3f1a8-judge-proof",
+  "taskId": "TG-WIN-001",
+  "candidate": "ce3f1a8c1ae3004b5b0e23571054af75e090902d",
+  "date": "2026-12-12",
+  "kind": "review_only",
+  "status": "evidence_reviewed",
+  "independentlyVerified": {
+    "mergedPRs": [
+      5,
+      6,
+      7
+    ],
+    "workflowRun": 48975591745,
+    "checks": [
+      "npm test: success",
+      "npm run build: success",
+      "Vercel: success"
+    ],
+    "archivedProof": {
+      "freshnessMs": [
+        81736,
+        35178
+      ],
+      "increasingFinalizedSlots": [
+        480607422,
+        480607538
+      ],
+      "recomputedReserveUsd": [
+        583.68,
+        582.48
+      ],
+      "illustrativeThresholdUsd": 600,
+      "gapsUsd": [
+        16.32,
+        17.52
+      ],
+      "checkedInTestExpectedAlertEvents": [
+        1,
+        0
+      ]
+    },
+    "pinnedForwardInputs": {
+      "seedBlobMatchesMain": true,
+      "generatorCommit": "ca21d28d5a0859faee23d88b16008820f5e13cb8",
+      "scorerCommit": "94cc4a2bf94d130f0485f2923d3d878b05b5f726"
+    }
+  },
+  "reportedHoldoutResults": {
+    "source": "research/PILOT.md, simulated daily mark availability",
+    "laterDatesTimely": {
+      "original": "0/2",
+      "candidate": "0/2"
+    },
+    "heldOutAssetsFirstCrossingAfterStableDays": {
+      "original": "16/44",
+      "candidate": "11/44"
+    }
+  },
+  "limits": [
+    "The demonstration uses archived public observations and an illustrative policy. The proof injects a scanner and keeps prior state in memory. It establishes neither authenticated persistence on this commit nor actual financial outcomes.",
+    "The existing submission text cites the earlier isolated preview on ab26926. This review does not verify a matching public demo or receipt for a revised submission."
+  ],
+  "next": "Keep the replay and holdout limitations in the existing walkthrough. To clear a latest-build persistence gate, attach redacted commit-matched isolated observation, alert, duplicate suppression and cleanup evidence plus a matching demo. Preserve the existing submission receipt."
+}
