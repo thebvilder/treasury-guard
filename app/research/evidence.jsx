@@ -1,3 +1,4 @@
+import Audit from './audit';
 import marks from '../../research/marks.json';
 import checkpoint from '../../research/checkpoint.json';
 import {benchmark} from '../../src/evidence.mjs';
@@ -7,7 +8,7 @@ export default function Evidence(){
  const rows=marks.keys.map((key,i)=>({key,...benchmark(marks.data,i)}));
  const signals=rows.flatMap(r=>r.signals),events=rows.flatMap(r=>r.events);
  const hits=events.filter(e=>e.lead);
- return <section id="evidence">
+ return <><section id="evidence">
   <small>FIELD TEST · SOLANA MAINNET</small>
   <h2>Did the treasury balances change?</h2>
   <p>12 December 2026 · {checkpoint.changed} of {checkpoint.balances.length} native SOL balances differed from the original sample at finalized slot {checkpoint.slot}. Matching balances can hide offsetting transfers.</p>
@@ -21,5 +22,5 @@ export default function Evidence(){
    {r.events.map(e=><div key={e.date} className={styles.entry}><span>{e.date} · ${e.price.toFixed(4)}</span><strong>{e.lead?e.lead+' days ahead':'Missed'}</strong></div>)}</details>)}
   <p>These are price observations from one historical feed. Repeated crossings can belong to a single incident. Missing dates interrupt the test. Daily marks may miss intraday moves or contain pricing errors. This test measures neither company failures nor prevented losses.</p>
   <a href="https://stablecoins.llama.fi/stablecoinprices">DeFiLlama source ↗</a> · <a href="https://github.com/thebvilder/treasury-guard/tree/main/research">Download evidence ↗</a>
- </section>;
+ </section><Audit rows={rows}/></>;
 }

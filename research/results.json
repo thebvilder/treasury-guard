@@ -1,0 +1,632 @@
+[
+  {
+    "keys": [
+      "usd-coin",
+      "tether",
+      "dai",
+      "frax",
+      "terrausd",
+      "true-usd",
+      "usdd"
+    ],
+    "baseline": {
+      "starts": 12,
+      "early": 4,
+      "threshold": null,
+      "marks": 9214,
+      "hits": 4,
+      "events": 19,
+      "expired": 61,
+      "unresolved": 0,
+      "f1": 0.09523809523809523
+    },
+    "candidate": {
+      "starts": 12,
+      "early": 7,
+      "threshold": 0.984,
+      "marks": 9214,
+      "hits": 13,
+      "events": 19,
+      "expired": 10,
+      "unresolved": 0,
+      "f1": 0.6190476190476191
+    },
+    "byAsset": [
+      [
+        "usd-coin",
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 1,
+          "expired": 1,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 1,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "tether",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "dai",
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 1,
+          "expired": 2,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 1,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "frax",
+        {
+          "starts": 2,
+          "early": 1,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 1,
+          "events": 2,
+          "expired": 24,
+          "unresolved": 0,
+          "f1": 0.07407407407407407
+        },
+        {
+          "starts": 2,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 2,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "terrausd",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 593,
+          "hits": 0,
+          "events": 1,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 593,
+          "hits": 0,
+          "events": 1,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "true-usd",
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 2,
+          "expired": 12,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 1,
+          "early": 1,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 2,
+          "events": 2,
+          "expired": 3,
+          "unresolved": 0,
+          "f1": 0.5714285714285714
+        }
+      ],
+      [
+        "usdd",
+        {
+          "starts": 7,
+          "early": 3,
+          "threshold": null,
+          "marks": 1336,
+          "hits": 3,
+          "events": 12,
+          "expired": 22,
+          "unresolved": 0,
+          "f1": 0.16216216216216217
+        },
+        {
+          "starts": 7,
+          "early": 6,
+          "threshold": 0.984,
+          "marks": 1336,
+          "hits": 11,
+          "events": 12,
+          "expired": 7,
+          "unresolved": 0,
+          "f1": 0.7333333333333333
+        }
+      ]
+    ]
+  },
+  {
+    "keys": [
+      "usd-coin",
+      "tether",
+      "dai",
+      "frax",
+      "terrausd",
+      "true-usd",
+      "usdd"
+    ],
+    "baseline": {
+      "starts": 2,
+      "early": 0,
+      "threshold": null,
+      "marks": 2064,
+      "hits": 0,
+      "events": 2,
+      "expired": 9,
+      "unresolved": 0,
+      "f1": 0
+    },
+    "candidate": {
+      "starts": 2,
+      "early": 0,
+      "threshold": 0.984,
+      "marks": 2064,
+      "hits": 0,
+      "events": 2,
+      "expired": 1,
+      "unresolved": 0,
+      "f1": 0
+    },
+    "byAsset": [
+      [
+        "usd-coin",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "tether",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "dai",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "frax",
+        {
+          "starts": 2,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 2,
+          "expired": 8,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 2,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 2,
+          "expired": 1,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "terrausd",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 0,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 0,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "true-usd",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 1,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "usdd",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 344,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ]
+    ]
+  },
+  {
+    "keys": [
+      "binance-usd",
+      "gemini-dollar",
+      "neutrino",
+      "paxos-standard",
+      "magic-internet-money",
+      "nusd",
+      "liquity-usd"
+    ],
+    "baseline": {
+      "starts": 44,
+      "early": 22,
+      "threshold": null,
+      "marks": 10153,
+      "hits": 32,
+      "events": 85,
+      "expired": 169,
+      "unresolved": 1,
+      "f1": 0.22377622377622378
+    },
+    "candidate": {
+      "starts": 44,
+      "early": 15,
+      "threshold": 0.984,
+      "marks": 10153,
+      "hits": 36,
+      "events": 85,
+      "expired": 27,
+      "unresolved": 0,
+      "f1": 0.4864864864864865
+    },
+    "byAsset": [
+      [
+        "binance-usd",
+        {
+          "starts": 14,
+          "early": 9,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 17,
+          "events": 32,
+          "expired": 34,
+          "unresolved": 0,
+          "f1": 0.40963855421686746
+        },
+        {
+          "starts": 14,
+          "early": 3,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 10,
+          "events": 32,
+          "expired": 6,
+          "unresolved": 0,
+          "f1": 0.4166666666666667
+        }
+      ],
+      [
+        "gemini-dollar",
+        {
+          "starts": 2,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 2,
+          "expired": 15,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 2,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 2,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "neutrino",
+        {
+          "starts": 6,
+          "early": 2,
+          "threshold": null,
+          "marks": 1412,
+          "hits": 3,
+          "events": 19,
+          "expired": 5,
+          "unresolved": 0,
+          "f1": 0.2222222222222222
+        },
+        {
+          "starts": 6,
+          "early": 3,
+          "threshold": 0.984,
+          "marks": 1412,
+          "hits": 13,
+          "events": 19,
+          "expired": 5,
+          "unresolved": 0,
+          "f1": 0.7027027027027027
+        }
+      ],
+      [
+        "paxos-standard",
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 0,
+          "events": 0,
+          "expired": 9,
+          "unresolved": 0,
+          "f1": 0
+        },
+        {
+          "starts": 0,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 0,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ],
+      [
+        "magic-internet-money",
+        {
+          "starts": 12,
+          "early": 6,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 6,
+          "events": 14,
+          "expired": 49,
+          "unresolved": 1,
+          "f1": 0.17391304347826086
+        },
+        {
+          "starts": 12,
+          "early": 3,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 4,
+          "events": 14,
+          "expired": 8,
+          "unresolved": 0,
+          "f1": 0.3076923076923077
+        }
+      ],
+      [
+        "nusd",
+        {
+          "starts": 9,
+          "early": 4,
+          "threshold": null,
+          "marks": 1456,
+          "hits": 5,
+          "events": 17,
+          "expired": 27,
+          "unresolved": 0,
+          "f1": 0.20408163265306123
+        },
+        {
+          "starts": 9,
+          "early": 6,
+          "threshold": 0.984,
+          "marks": 1456,
+          "hits": 9,
+          "events": 17,
+          "expired": 8,
+          "unresolved": 0,
+          "f1": 0.5294117647058824
+        }
+      ],
+      [
+        "liquity-usd",
+        {
+          "starts": 1,
+          "early": 1,
+          "threshold": null,
+          "marks": 1457,
+          "hits": 1,
+          "events": 1,
+          "expired": 30,
+          "unresolved": 0,
+          "f1": 0.0625
+        },
+        {
+          "starts": 1,
+          "early": 0,
+          "threshold": 0.984,
+          "marks": 1457,
+          "hits": 0,
+          "events": 1,
+          "expired": 0,
+          "unresolved": 0,
+          "f1": 0
+        }
+      ]
+    ]
+  }
+]
