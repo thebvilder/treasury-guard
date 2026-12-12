@@ -31,3 +31,11 @@ Local case columns
     case_id,operator_alias,cutoff_utc,baseline_call,baseline_seconds,guard_call,guard_utc,guard_seconds,independent_label,actual_outcome,action_changed,exclusion_reason
 
 No automatic score increase. Require a prospective comparison, independent replication and documented operator benefit before claiming operational validation.
+
+## Running the private pilot
+
+Open /pilot on the Treasury Guard site. Use one session per consenting operator and export the log before closing the tab. Keep exported logs private. The app has no pilot submission endpoint. Use a separate confidential register for case aliases, deadlines, proof of balances, reviewer identity, actual settlement evidence and reasons for exclusions. Match sequential case IDs to that register. Do not upload real cases to this repository. The app records the initial assessment before showing its answer, but it cannot establish who supplied an independent label. The paired comparison concerns coverage at the decision time. Actual outcomes may differ after interventions. An unknown actual outcome never establishes prevention.
+
+For the feasibility trial, include documented dated USD bills and a minimum cash floor. The guard calculates the earliest negative balance with no future credits, starting on the payment date. Include past-due amounts as due immediately. Reconcile unrelated spending separately. Verify the input period independently. If any amount is uncertain, log an unscored case. The check accepts up to 100 obligations within 365 days.
+
+Run node scripts/pilot-drill.mjs to reproduce 30 synthetic cases. The comparator checks only whether the starting balance covers the immediate payment. It is deliberately simple and does not represent operator performance. No real participant records are included.
