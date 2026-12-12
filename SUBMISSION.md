@@ -3,11 +3,15 @@
 **Project:** Treasury Guard by BVILDER LABS
 **Live application:** https://treasury-guard-seven.vercel.app/
 **Repository:** https://github.com/thebvilder/treasury-guard
-**Demo video (2m 44s, BVILDER LABS):** https://youtu.be/6OdWlZjrTeI
+**Original demo video (2m 44s, BVILDER LABS):** https://youtu.be/6OdWlZjrTeI
 **Track:** AI Agents
 
 ## What it does
 Treasury Guard helps Solana businesses understand how much they can spend without leaving essential bills unpaid. It is a read-only treasury decision-support agent. It combines on-chain wallet balances and CoinGecko market data with configurable risk policies, stress scenarios, pool-reserve exposure and a prioritization agent. It detects changes in risk and stores observations when configured monitoring runs, rather than merely displaying wallet value.
+
+## Reproduce the decision
+
+Open https://treasury-guard-seven.vercel.app/proof for a recorded run of two real Solana observations against an illustrative $600 target. The same monitor opens one alert and suppresses a duplicate. The example uses native SOL only and says nothing about the actual owner’s financial health. Check the provider stress scenario on the dashboard, compare obligations in /pilot, then open /research for the failure analysis and wallet recheck.
 
 ## The problem
 Businesses holding digital assets can appear adequately funded today while remaining exposed to adverse market conditions before payroll or other obligations become due. Ordinary dashboards display balances, but they seldom translate that exposure into a concrete early warning against a business policy.
@@ -33,7 +37,7 @@ The dashboard tests proposed expenses against a minimum payroll reserve and prod
 3. **Hypothetical stress:** Step through *Early warning* (`93.5%` projected coverage) and *Not enough for staff pay* (`91.3%`, $870 shortfall).
 4. **Proactive alert trail:** Review active warning reasons, rule/AI action recommendations, and the *Past warnings* transition timeline.
 5. **Deterministic approval decision:** Compare $1,500 (`POLICY WOULD BLOCK`) vs $500 (`ELIGIBLE FOR HUMAN REVIEW`) and inspect or copy the JSON decision packet with its human approval boundary.
-6. **Limitations & verification:** Single-operator preview, read-only architecture, best-effort scheduler timing, **93/93** automated tests passing (CI push `#47631477249` & PR `#47631482771` SUCCESS), and live isolated Neon due-wallet verification (`TG-WIN-001-A` on `ab26926`, least-privilege role + RLS) proving `processed: 1`, immediate lock (`processed: 0`), re-due deduplication (`events: 0`), and `fullyAbsent: true` cleanup without touching the dev org.
+6. **Limitations & verification:** Single-operator preview, read-only architecture, best-effort scheduler timing, **116** local tests passing on the December 12 proof build, and live isolated Neon due-wallet verification (`TG-WIN-001-A` on `ab26926`, least-privilege role + RLS) proving `processed: 1`, immediate lock (`processed: 0`), re-due deduplication (`events: 0`), and `fullyAbsent: true` cleanup without touching the dev org.
 
 ## Assistant and fast public demo
 The public demo is computed locally with the same risk engine, and the assistant supports spending, reserve planning, asset breakdowns, data explanations, hypothetical shocks and limited follow-ups. Optional Groq interpretation routes unclear questions to verified calculations behind a daily public cap. It does not generate financial numbers or execute trades.
