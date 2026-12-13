@@ -1,0 +1,151 @@
+{
+  "day": "2026-12-13",
+  "recordedAt": "2026-12-13T12:07:27.940Z",
+  "label": "2026-12-12",
+  "keys": [
+    "usd-coin",
+    "tether",
+    "dai",
+    "frax",
+    "terrausd",
+    "true-usd",
+    "usdd",
+    "binance-usd",
+    "gemini-dollar",
+    "neutrino",
+    "paxos-standard",
+    "magic-internet-money",
+    "nusd",
+    "liquity-usd"
+  ],
+  "prices": [
+    0.9998198520749999,
+    0.99951,
+    1.0000060603996324,
+    0.9932674904277876,
+    0,
+    0.9990522472756305,
+    0.9990923575259775,
+    0.9993351614762459,
+    0.9998042370679756,
+    0.0155110530128773,
+    0.996573528414378,
+    0.015565806652689917,
+    null,
+    1.0060350103796731
+  ],
+  "checks": [
+    {
+      "key": "usd-coin",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "tether",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "dai",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "frax",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "terrausd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "true-usd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "usdd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "binance-usd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "gemini-dollar",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "neutrino",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "paxos-standard",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "magic-internet-money",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "nusd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    },
+    {
+      "key": "liquity-usd",
+      "openToday": false,
+      "hits": 0,
+      "missed": 0,
+      "expired": 0,
+      "unresolved": 0
+    }
+  ]
+}
